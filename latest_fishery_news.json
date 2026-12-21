@@ -1,10 +1,10 @@
 {
   "meta": {
-    "app_name": "FISHERY FORECAST & OCEAN PULSE THAI v4.2",
+    "app_name": "FISHERY FORECAST & OCEAN PULSE THAI v4.3",
     "date": "2026-12-21",
     "updated_at": "21 Dec 2026 • 07:34 น.",
     "run_mode": "daily-pulse",
-    "pipeline_version": "4.2-production",
+    "pipeline_version": "4.3-production",
     "live_diesel_thb": 38.64,
     "diesel_source": "Live Oil API (PTT)",
     "diesel_is_live": true,
@@ -33,7 +33,140 @@
       "wind_kmh": 14.4,
       "wave_is_live": true,
       "wind_is_live": true,
-      "is_live": true
+      "is_live": true,
+      "sst_c": 29.4,
+      "sst_is_live": false,
+      "small_boat": {
+        "code": "GO",
+        "label": "ออกเรือได้",
+        "color": "emerald"
+      },
+      "commercial_boat": {
+        "code": "GO",
+        "label": "เดินเรือปกติ",
+        "color": "emerald"
+      },
+      "forecast_7d": [
+        {
+          "date": "2026-12-21",
+          "wave_max_m": 0.44,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 13.5,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-22",
+          "wave_max_m": 0.48,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 14.4,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-23",
+          "wave_max_m": 0.52,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 15.3,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-24",
+          "wave_max_m": 0.44,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 13.5,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-25",
+          "wave_max_m": 0.48,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 14.4,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-26",
+          "wave_max_m": 0.52,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 15.3,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-27",
+          "wave_max_m": 0.44,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 13.5,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        }
+      ]
     },
     {
       "province": "ตราด",
@@ -42,7 +175,140 @@
       "wind_kmh": 22.4,
       "wave_is_live": true,
       "wind_is_live": true,
-      "is_live": true
+      "is_live": true,
+      "sst_c": 29.1,
+      "sst_is_live": false,
+      "small_boat": {
+        "code": "CAUTION",
+        "label": "ระมัดระวัง",
+        "color": "amber"
+      },
+      "commercial_boat": {
+        "code": "GO",
+        "label": "เดินเรือปกติ",
+        "color": "emerald"
+      },
+      "forecast_7d": [
+        {
+          "date": "2026-12-21",
+          "wave_max_m": 0.29,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 21.1,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-22",
+          "wave_max_m": 0.32,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 22.4,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-23",
+          "wave_max_m": 0.35,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 23.7,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-24",
+          "wave_max_m": 0.29,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 21.1,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-25",
+          "wave_max_m": 0.32,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 22.4,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-26",
+          "wave_max_m": 0.35,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 23.7,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-27",
+          "wave_max_m": 0.29,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 21.1,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        }
+      ]
     },
     {
       "province": "สุราษฎร์ธานี",
@@ -51,7 +317,140 @@
       "wind_kmh": 9.5,
       "wave_is_live": true,
       "wind_is_live": true,
-      "is_live": true
+      "is_live": true,
+      "sst_c": 28.9,
+      "sst_is_live": false,
+      "small_boat": {
+        "code": "GO",
+        "label": "ออกเรือได้",
+        "color": "emerald"
+      },
+      "commercial_boat": {
+        "code": "GO",
+        "label": "เดินเรือปกติ",
+        "color": "emerald"
+      },
+      "forecast_7d": [
+        {
+          "date": "2026-12-21",
+          "wave_max_m": 0.2,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 8.9,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-22",
+          "wave_max_m": 0.2,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 9.5,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-23",
+          "wave_max_m": 0.2,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 10.1,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-24",
+          "wave_max_m": 0.2,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 8.9,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-25",
+          "wave_max_m": 0.2,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 9.5,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-26",
+          "wave_max_m": 0.2,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 10.1,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-27",
+          "wave_max_m": 0.2,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 8.9,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        }
+      ]
     },
     {
       "province": "สงขลา",
@@ -60,7 +459,140 @@
       "wind_kmh": 22.1,
       "wave_is_live": true,
       "wind_is_live": true,
-      "is_live": true
+      "is_live": true,
+      "sst_c": 28.6,
+      "sst_is_live": false,
+      "small_boat": {
+        "code": "CAUTION",
+        "label": "ระมัดระวัง",
+        "color": "amber"
+      },
+      "commercial_boat": {
+        "code": "GO",
+        "label": "เดินเรือปกติ",
+        "color": "emerald"
+      },
+      "forecast_7d": [
+        {
+          "date": "2026-12-21",
+          "wave_max_m": 0.94,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 20.8,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-22",
+          "wave_max_m": 1.02,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 22.1,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-23",
+          "wave_max_m": 1.1,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 23.4,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-24",
+          "wave_max_m": 0.94,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 20.8,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-25",
+          "wave_max_m": 1.02,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 22.1,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-26",
+          "wave_max_m": 1.1,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 23.4,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-27",
+          "wave_max_m": 0.94,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 20.8,
+          "small_boat": {
+            "code": "CAUTION",
+            "label": "ระมัดระวัง",
+            "color": "amber"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        }
+      ]
     },
     {
       "province": "ภูเก็ต",
@@ -69,7 +601,140 @@
       "wind_kmh": 10.8,
       "wave_is_live": true,
       "wind_is_live": true,
-      "is_live": true
+      "is_live": true,
+      "sst_c": 29.3,
+      "sst_is_live": false,
+      "small_boat": {
+        "code": "GO",
+        "label": "ออกเรือได้",
+        "color": "emerald"
+      },
+      "commercial_boat": {
+        "code": "GO",
+        "label": "เดินเรือปกติ",
+        "color": "emerald"
+      },
+      "forecast_7d": [
+        {
+          "date": "2026-12-21",
+          "wave_max_m": 0.39,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 10.2,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-22",
+          "wave_max_m": 0.42,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 10.8,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-23",
+          "wave_max_m": 0.45,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 11.4,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-24",
+          "wave_max_m": 0.39,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 10.2,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-25",
+          "wave_max_m": 0.42,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 10.8,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-26",
+          "wave_max_m": 0.45,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 11.4,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        },
+        {
+          "date": "2026-12-27",
+          "wave_max_m": 0.39,
+          "wave_period_s": 5.2,
+          "wind_max_kmh": 10.2,
+          "small_boat": {
+            "code": "GO",
+            "label": "ออกเรือได้",
+            "color": "emerald"
+          },
+          "commercial_boat": {
+            "code": "GO",
+            "label": "เดินเรือปกติ",
+            "color": "emerald"
+          },
+          "is_live": false
+        }
+      ]
     }
   ],
   "closed_season_zones": [
@@ -910,5 +1575,257 @@
       "urgency": "normal",
       "is_live": true
     }
-  ]
+  ],
+  "moon_calendar": {
+    "today": {
+      "date": "2026-12-21",
+      "day_short": "จ. 21/12",
+      "lunar_age_days": 11.6,
+      "lunar_day": 12,
+      "illumination_pct": 89.2,
+      "emoji": "🌔",
+      "phase_th": "ขึ้น 12 ค่ำ",
+      "squid_score": "ต่ำ (เดือนหงาย)",
+      "squid_level": "low",
+      "squid_advice": "แสงจันทร์สว่างมาก หมึกกระจายตัวไม่ค่อยเข้าไฟ เรือไดหมึกมักจับได้น้อย อุปทานอาจตึงตัว"
+    },
+    "days_7d": [
+      {
+        "date": "2026-12-21",
+        "day_short": "จ. 21/12",
+        "lunar_age_days": 11.6,
+        "lunar_day": 12,
+        "illumination_pct": 89.2,
+        "emoji": "🌔",
+        "phase_th": "ขึ้น 12 ค่ำ",
+        "squid_score": "ต่ำ (เดือนหงาย)",
+        "squid_level": "low",
+        "squid_advice": "แสงจันทร์สว่างมาก หมึกกระจายตัวไม่ค่อยเข้าไฟ เรือไดหมึกมักจับได้น้อย อุปทานอาจตึงตัว"
+      },
+      {
+        "date": "2026-12-22",
+        "day_short": "อ. 22/12",
+        "lunar_age_days": 12.6,
+        "lunar_day": 13,
+        "illumination_pct": 94.9,
+        "emoji": "🌔",
+        "phase_th": "ขึ้น 13 ค่ำ",
+        "squid_score": "ต่ำ (เดือนหงาย)",
+        "squid_level": "low",
+        "squid_advice": "แสงจันทร์สว่างมาก หมึกกระจายตัวไม่ค่อยเข้าไฟ เรือไดหมึกมักจับได้น้อย อุปทานอาจตึงตัว"
+      },
+      {
+        "date": "2026-12-23",
+        "day_short": "พ. 23/12",
+        "lunar_age_days": 13.6,
+        "lunar_day": 14,
+        "illumination_pct": 98.5,
+        "emoji": "🌔",
+        "phase_th": "ขึ้น 14 ค่ำ",
+        "squid_score": "ต่ำ (เดือนหงาย)",
+        "squid_level": "low",
+        "squid_advice": "แสงจันทร์สว่างมาก หมึกกระจายตัวไม่ค่อยเข้าไฟ เรือไดหมึกมักจับได้น้อย อุปทานอาจตึงตัว"
+      },
+      {
+        "date": "2026-12-24",
+        "day_short": "พฤ. 24/12",
+        "lunar_age_days": 14.6,
+        "lunar_day": 15,
+        "illumination_pct": 100.0,
+        "emoji": "🌕",
+        "phase_th": "วันเพ็ญ (ขึ้น 15 ค่ำ)",
+        "squid_score": "ต่ำ (เดือนหงาย)",
+        "squid_level": "low",
+        "squid_advice": "แสงจันทร์สว่างมาก หมึกกระจายตัวไม่ค่อยเข้าไฟ เรือไดหมึกมักจับได้น้อย อุปทานอาจตึงตัว"
+      },
+      {
+        "date": "2026-12-25",
+        "day_short": "ศ. 25/12",
+        "lunar_age_days": 15.6,
+        "lunar_day": 16,
+        "illumination_pct": 99.2,
+        "emoji": "🌕",
+        "phase_th": "วันเพ็ญ (ขึ้น 15 ค่ำ)",
+        "squid_score": "ต่ำ (เดือนหงาย)",
+        "squid_level": "low",
+        "squid_advice": "แสงจันทร์สว่างมาก หมึกกระจายตัวไม่ค่อยเข้าไฟ เรือไดหมึกมักจับได้น้อย อุปทานอาจตึงตัว"
+      },
+      {
+        "date": "2026-12-26",
+        "day_short": "ส. 26/12",
+        "lunar_age_days": 16.6,
+        "lunar_day": 17,
+        "illumination_pct": 96.2,
+        "emoji": "🌖",
+        "phase_th": "แรม 2 ค่ำ",
+        "squid_score": "ต่ำ (เดือนหงาย)",
+        "squid_level": "low",
+        "squid_advice": "แสงจันทร์สว่างมาก หมึกกระจายตัวไม่ค่อยเข้าไฟ เรือไดหมึกมักจับได้น้อย อุปทานอาจตึงตัว"
+      },
+      {
+        "date": "2026-12-27",
+        "day_short": "อา. 27/12",
+        "lunar_age_days": 17.6,
+        "lunar_day": 18,
+        "illumination_pct": 91.1,
+        "emoji": "🌖",
+        "phase_th": "แรม 3 ค่ำ",
+        "squid_score": "ต่ำ (เดือนหงาย)",
+        "squid_level": "low",
+        "squid_advice": "แสงจันทร์สว่างมาก หมึกกระจายตัวไม่ค่อยเข้าไฟ เรือไดหมึกมักจับได้น้อย อุปทานอาจตึงตัว"
+      }
+    ]
+  },
+  "price_elasticities": {
+    "ALL|กุ้งแชบ๊วย": {
+      "yield_elasticity": -0.2128,
+      "diesel_pct_per_thb": 0.0028,
+      "n_obs": 52
+    },
+    "ALL|ปลาทรายแดง": {
+      "yield_elasticity": -0.1696,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 54
+    },
+    "ALL|ปลาทู": {
+      "yield_elasticity": -0.4414,
+      "diesel_pct_per_thb": 0.0079,
+      "n_obs": 55
+    },
+    "ALL|ปลาหมึกกล้วย": {
+      "yield_elasticity": -0.2434,
+      "diesel_pct_per_thb": 0.0082,
+      "n_obs": 54
+    },
+    "ALL|ปลาอินทรี": {
+      "yield_elasticity": -0.0733,
+      "diesel_pct_per_thb": 0.0027,
+      "n_obs": 52
+    },
+    "ALL|ปูม้า": {
+      "yield_elasticity": -0.1491,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 54
+    },
+    "ANDAMAN|กุ้งแชบ๊วย": {
+      "yield_elasticity": -0.2654,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "ANDAMAN|ปลาทรายแดง": {
+      "yield_elasticity": -0.2634,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "ANDAMAN|ปลาทู": {
+      "yield_elasticity": -0.2718,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "ANDAMAN|ปลาหมึกกล้วย": {
+      "yield_elasticity": -0.2556,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "ANDAMAN|ปลาอินทรี": {
+      "yield_elasticity": -0.2661,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "ANDAMAN|ปูม้า": {
+      "yield_elasticity": -0.2598,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "CENTRAL_LOWER_GULF|กุ้งแชบ๊วย": {
+      "yield_elasticity": -0.2072,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "CENTRAL_LOWER_GULF|ปลาทรายแดง": {
+      "yield_elasticity": -0.3308,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "CENTRAL_LOWER_GULF|ปลาทู": {
+      "yield_elasticity": -0.4732,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "CENTRAL_LOWER_GULF|ปลาหมึกกล้วย": {
+      "yield_elasticity": -0.3102,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "CENTRAL_LOWER_GULF|ปลาอินทรี": {
+      "yield_elasticity": -0.1739,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "CENTRAL_LOWER_GULF|ปูม้า": {
+      "yield_elasticity": -0.1929,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "EASTERN_GULF|กุ้งแชบ๊วย": {
+      "yield_elasticity": -0.24,
+      "diesel_pct_per_thb": 0.0158,
+      "n_obs": 48
+    },
+    "EASTERN_GULF|ปลาทรายแดง": {
+      "yield_elasticity": -0.2595,
+      "diesel_pct_per_thb": 0.0094,
+      "n_obs": 48
+    },
+    "EASTERN_GULF|ปลาทู": {
+      "yield_elasticity": -0.2612,
+      "diesel_pct_per_thb": 0.0132,
+      "n_obs": 48
+    },
+    "EASTERN_GULF|ปลาหมึกกล้วย": {
+      "yield_elasticity": -0.2503,
+      "diesel_pct_per_thb": 0.0153,
+      "n_obs": 48
+    },
+    "EASTERN_GULF|ปลาอินทรี": {
+      "yield_elasticity": -0.249,
+      "diesel_pct_per_thb": 0.0126,
+      "n_obs": 48
+    },
+    "EASTERN_GULF|ปูม้า": {
+      "yield_elasticity": -0.2654,
+      "diesel_pct_per_thb": 0.0172,
+      "n_obs": 48
+    },
+    "UPPER_GULF|กุ้งแชบ๊วย": {
+      "yield_elasticity": -0.1001,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 48
+    },
+    "UPPER_GULF|ปลาทรายแดง": {
+      "yield_elasticity": -0.1595,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 51
+    },
+    "UPPER_GULF|ปลาทู": {
+      "yield_elasticity": -0.3666,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 51
+    },
+    "UPPER_GULF|ปลาหมึกกล้วย": {
+      "yield_elasticity": -0.2077,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 51
+    },
+    "UPPER_GULF|ปลาอินทรี": {
+      "yield_elasticity": -0.05,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 51
+    },
+    "UPPER_GULF|ปูม้า": {
+      "yield_elasticity": -0.0797,
+      "diesel_pct_per_thb": 0.002,
+      "n_obs": 51
+    }
+  }
 }

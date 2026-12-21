@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ระบบพยากรณ์ราคาสัตว์น้ำเศรษฐกิจ & เรดาร์ประมงไทย v4.2 (Unified Dashboard)</title>
+  <title>ระบบพยากรณ์ราคาสัตว์น้ำเศรษฐกิจ & เรดาร์ประมงไทย v4.3 (Unified Dashboard)</title>
+  <meta name="theme-color" content="#06b6d4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fishery Radar" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -113,7 +120,17 @@
       -webkit-backface-visibility: hidden;
       border-radius: 1.25rem;
     }
-    .flip-back { transform: rotateY(180deg); }
+        .flip-back { transform: rotateY(180deg); }
+    .sim-tab-btn.active { background: rgba(6, 182, 212, 0.25); color: #67e8f9; border-color: rgba(34, 211, 238, 0.55); }
+    .hm-cell { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .hm-cell:hover { transform: scale(1.06); z-index: 2; box-shadow: 0 0 0 2px #38bdf8; }
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      header, main, #officialChartModal, #posterModal { display: none !important; }
+      #execReportModal { position: static !important; display: block !important; background: #ffffff !important; padding: 0 !important; }
+      #execReportModal .no-print { display: none !important; }
+      #execReportPaper { box-shadow: none !important; border: none !important; max-height: none !important; overflow: visible !important; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
@@ -130,7 +147,7 @@
             <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">
               ระบบพยากรณ์ราคาสัตว์น้ำเศรษฐกิจ & เรดาร์ประมงทะเล
             </h1>
-            <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">v4.2</span>
+            <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">v4.3</span>
           </div>
           <p class="text-xs text-cyan-300/80" id="headerMeta">
             Automated Fishery Price Forecasting (SARIMAX • Holt-Winters • Random Forest • Weighted Ensemble)
@@ -157,6 +174,18 @@
           <option value="ปลาอินทรี">🐠 ปลาอินทรี (Spanish Mackerel)</option>
           <option value="ปลาทรายแดง">🐡 ปลาทรายแดง (Threadfin Bream)</option>
         </select>
+
+        <!-- Favorite Watchlist Toggle -->
+        <button id="favToggleBtn" onclick="toggleFavoriteCurrent()" title="บันทึกรายการโปรด"
+                class="px-2.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/35 text-xs font-semibold text-amber-300 transition">
+          ☆ บันทึกโปรด
+        </button>
+
+        <!-- Executive PDF Brief Button -->
+        <button onclick="openExecutiveBriefModal()" title="สร้างรายงานผู้บริหารพร้อมพิมพ์ PDF"
+                class="px-2.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500/25 to-indigo-500/25 hover:from-cyan-500/35 hover:to-indigo-500/35 border border-cyan-400/40 text-xs font-semibold text-cyan-200 transition">
+          📄 รายงาน PDF
+        </button>
 
         <!-- Sailor Rank XP -->
         <div class="glass-sub px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs">
@@ -248,6 +277,61 @@
       </div>
     </section>
 
+    <!-- v4.3 QUICK INSIGHT QUERY & PERSONAL WATCHLIST -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Quick Insight Assistant (Offline / Zero-API) -->
+      <div class="lg:col-span-7 glass-card rounded-2xl p-4 border-cyan-400/25">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">💡</span>
+            <div>
+              <h3 class="text-sm font-bold text-white">ถาม–ตอบข้อมูลด่วน (Quick Insight Query)</h3>
+              <p class="text-[11px] text-slate-400">วิเคราะห์คำตอบสดจากฐานข้อมูล CSV/JSON ของระบบโดยตรง</p>
+            </div>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 font-semibold">v4.3 Instant Engine</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5 mb-2.5">
+          <button onclick="runQuickInsight('cheapest_drop')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-[11px] text-emerald-200 transition">📉 ตัวไหนลดราคาแรงสุด?</button>
+          <button onclick="runQuickInsight('highest_spike')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-[11px] text-amber-200 transition">📈 ตัวไหนเสี่ยงขึ้นแรง?</button>
+          <button onclick="runQuickInsight('rough_sea')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-[11px] text-rose-200 transition">🌊 โซนไหนคลื่นแรง?</button>
+          <button onclick="runQuickInsight('squid_moon')" class="px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-[11px] text-indigo-200 transition">🌙 เหมาะออกเรือไดหมึกไหม?</button>
+          <button onclick="runQuickInsight('best_model')" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-[11px] text-cyan-200 transition">🏆 โมเดลไหนแม่นสุด?</button>
+        </div>
+        <div class="flex gap-2 mb-2">
+          <input id="quickQueryInput" type="text" placeholder="พิมพ์ถามสั้นๆ เช่น ปูม้าโซนไหนถูกสุด, กุ้งแชบ๊วย, ดีเซล, ปิดอ่าว..."
+                 onkeydown="if(event.key==='Enter') runFreeTextInsight()"
+                 class="flex-1 bg-slate-900/90 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none" />
+          <button onclick="runFreeTextInsight()" class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition shrink-0">ค้นหา</button>
+        </div>
+        <div id="quickInsightAnswer" class="glass-sub rounded-xl p-2.5 text-xs text-slate-200 leading-relaxed">
+          👆 แตะปุ่มคำถามลัดด้านบน หรือพิมพ์ชื่อสัตว์น้ำเพื่อรับบทสรุปทันที
+        </div>
+      </div>
+
+      <!-- Personal Watchlist & Target Price Tracker -->
+      <div class="lg:col-span-5 glass-card rounded-2xl p-4 border-amber-400/25 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">⭐</span>
+              <div>
+                <h3 class="text-sm font-bold text-white">รายการโปรด & ราคาเป้าหมาย (Watchlist)</h3>
+                <p class="text-[11px] text-slate-400">บันทึกไว้ในอุปกรณ์ของคุณเพื่อเช็กจุดซื้อที่คุ้มค่า</p>
+              </div>
+            </div>
+            <span id="watchlistCountBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold">0 รายการ</span>
+          </div>
+          <div class="flex items-center gap-2 mb-2.5">
+            <input id="targetPriceInput" type="number" min="1" step="5" placeholder="ตั้งราคาเป้าหมาย (บ./กก.)"
+                   class="flex-1 bg-slate-900/90 border border-amber-400/35 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400" />
+            <button onclick="saveCurrentWithTarget()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition shrink-0">+ เพิ่มคู่ปัจจุบัน</button>
+          </div>
+          <div id="watchlistItems" class="space-y-1.5 max-h-28 overflow-y-auto pr-1 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 2: MAIN INTERACTIVE FORECAST & SUPPLY CHARTS -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <!-- Chart 1: Historical Price + 6-Month Forecast with 95% CI -->
@@ -301,54 +385,131 @@
         </div>
       </div>
 
-      <!-- Procurement Cost Simulator -->
+      <!-- v4.3 Business Decision Suite: Procurement + What-If Shock + Margin -->
       <div class="lg:col-span-5 glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between border-emerald-400/25">
         <div>
           <div class="flex items-center justify-between gap-2 mb-2">
-            <h3 class="text-base font-bold text-white">🧮 เครื่องคำนวณต้นทุนจัดซื้อ (Procurement Simulator)</h3>
-            <span class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-semibold">v4.2</span>
-          </div>
-          <p class="text-xs text-slate-400 mb-3">ประเมินงบประมาณและเทียบความคุ้มค่าระหว่าง <strong class="text-white">ซื้อวันนี้</strong> กับ <strong class="text-amber-300">รอซื้อเดือนหน้า</strong></p>
-
-          <div class="glass-sub rounded-xl p-3 mb-3">
-            <label for="simQtyInput" class="block text-xs text-slate-300 mb-1.5">
-              ปริมาณที่ต้องการรับซื้อ (<span id="simSpeciesLabel" class="text-amber-300 font-semibold">-</span>) — หน่วย: กิโลกรัม
-            </label>
-            <div class="flex items-center gap-2">
-              <input id="simQtyInput" type="number" min="1" step="50" value="500"
-                     class="w-full bg-slate-900 border border-cyan-400/40 rounded-xl px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-cyan-400" />
-              <span class="text-xs text-slate-400 shrink-0">กก.</span>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-2">
-              <button type="button" onclick="setSimQty(100)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">100 กก.</button>
-              <button type="button" onclick="setSimQty(500)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">500 กก.</button>
-              <button type="button" onclick="setSimQty(1000)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">1 ตัน (1,000 กก.)</button>
-              <button type="button" onclick="setSimQty(5000)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">5 ตัน</button>
-            </div>
+            <h3 class="text-base font-bold text-white">🧮 ชุดจำลองต้นทุน & ความเสี่ยงธุรกิจ</h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-semibold">v4.3 Suite</span>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5 text-xs mb-3">
-            <div class="glass-sub rounded-xl p-3">
-              <p class="text-slate-400">ต้นทุนซื้อวันนี้</p>
-              <p id="simCostNow" class="text-lg font-extrabold text-white mt-0.5">-</p>
-              <p id="simUnitNow" class="text-[11px] text-slate-400">- บ./กก.</p>
+          <!-- 3-Tab Switcher -->
+          <div class="grid grid-cols-3 gap-1.5 mb-3 text-[11px]">
+            <button id="simTabBtn_proc" type="button" onclick="switchSimTab('proc')" class="sim-tab-btn active px-2 py-1.5 rounded-xl border border-slate-700 bg-slate-900/70 font-semibold transition">🛒 จัดซื้อ</button>
+            <button id="simTabBtn_shock" type="button" onclick="switchSimTab('shock')" class="sim-tab-btn px-2 py-1.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 font-semibold transition">⚡ What-If</button>
+            <button id="simTabBtn_margin" type="button" onclick="switchSimTab('margin')" class="sim-tab-btn px-2 py-1.5 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 font-semibold transition">🔪 กำไรแปรรูป</button>
+          </div>
+
+          <!-- TAB 1: Procurement Cost Simulator -->
+          <div id="simPane_proc">
+            <p class="text-xs text-slate-400 mb-2.5">เทียบงบประมาณ <strong class="text-white">ซื้อวันนี้</strong> กับ <strong class="text-amber-300">รอซื้อเดือนหน้า</strong></p>
+            <div class="glass-sub rounded-xl p-3 mb-2.5">
+              <label for="simQtyInput" class="block text-xs text-slate-300 mb-1.5">
+                ปริมาณรับซื้อ (<span id="simSpeciesLabel" class="text-amber-300 font-semibold">-</span>) — หน่วย: กก.
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="simQtyInput" type="number" min="1" step="50" value="500"
+                       class="w-full bg-slate-900 border border-cyan-400/40 rounded-xl px-3 py-1.5 text-sm font-bold text-white focus:outline-none focus:border-cyan-400" />
+                <span class="text-xs text-slate-400 shrink-0">กก.</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button type="button" onclick="setSimQty(100)" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">100 กก.</button>
+                <button type="button" onclick="setSimQty(500)" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">500 กก.</button>
+                <button type="button" onclick="setSimQty(1000)" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">1 ตัน</button>
+                <button type="button" onclick="setSimQty(5000)" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">5 ตัน</button>
+              </div>
             </div>
-            <div class="glass-sub rounded-xl p-3 border-amber-400/30">
-              <p class="text-amber-200/80">คาดการณ์เดือนหน้า</p>
-              <p id="simCostNext" class="text-lg font-extrabold text-amber-300 mt-0.5">-</p>
-              <p id="simUnitNext" class="text-[11px] text-slate-400">- บ./กก.</p>
+
+            <div class="grid grid-cols-2 gap-2 text-xs mb-2.5">
+              <div class="glass-sub rounded-xl p-2.5">
+                <p class="text-slate-400">ต้นทุนซื้อวันนี้</p>
+                <p id="simCostNow" class="text-base font-extrabold text-white mt-0.5">-</p>
+                <p id="simUnitNow" class="text-[11px] text-slate-400">- บ./กก.</p>
+              </div>
+              <div class="glass-sub rounded-xl p-2.5 border-amber-400/30">
+                <p class="text-amber-200/80">คาดการณ์เดือนหน้า</p>
+                <p id="simCostNext" class="text-base font-extrabold text-amber-300 mt-0.5">-</p>
+                <p id="simUnitNext" class="text-[11px] text-slate-400">- บ./กก.</p>
+              </div>
+            </div>
+
+            <div id="simDiffBox" class="rounded-xl p-2.5 bg-cyan-500/15 border border-cyan-400/30 text-xs">
+              <div class="flex items-center justify-between font-bold">
+                <span id="simDiffTitle">ส่วนต่างงบประมาณคาดการณ์</span>
+                <span id="simDiffAmount" class="text-sm">-</span>
+              </div>
+              <p id="simCiBudget" class="text-[11px] text-slate-300 mt-1">กรอบงบ 95% CI: -</p>
+              <p id="simAdvice" class="text-[11px] text-white mt-1 leading-relaxed">-</p>
             </div>
           </div>
-        </div>
 
-        <div class="space-y-2">
-          <div id="simDiffBox" class="rounded-xl p-3 bg-cyan-500/15 border border-cyan-400/30 text-xs">
-            <div class="flex items-center justify-between font-bold">
-              <span id="simDiffTitle">ส่วนต่างงบประมาณคาดการณ์</span>
-              <span id="simDiffAmount" class="text-sm">-</span>
+          <!-- TAB 2: What-If Shock Simulator (Elasticity-Driven) -->
+          <div id="simPane_shock" class="hidden space-y-2.5">
+            <p class="text-[11px] text-slate-300">ปรับสมมติฐานดีเซลและปริมาณจับ เพื่อจำลองราคาคาดการณ์ใหม่จากค่าความยืดหยุ่น (Ridge-OLS Elasticity)</p>
+            <div class="glass-sub rounded-xl p-2.5 space-y-2.5 text-xs">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-amber-200 font-semibold">⛽ เปลี่ยนแปลงราคาน้ำมันดีเซล</span>
+                  <span id="shockDieselVal" class="font-bold text-amber-300">0.0 บ./ลิตร</span>
+                </div>
+                <input id="shockDieselSlider" type="range" min="-10" max="10" step="0.5" value="0" class="w-full accent-amber-400" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-cyan-200 font-semibold">🐟 เปลี่ยนแปลงปริมาณสัตว์น้ำขึ้นท่า</span>
+                  <span id="shockYieldVal" class="font-bold text-cyan-300">0%</span>
+                </div>
+                <input id="shockYieldSlider" type="range" min="-40" max="40" step="5" value="0" class="w-full accent-cyan-400" />
+              </div>
+              <div class="flex justify-between items-center text-[10px] text-slate-400 pt-1 border-t border-slate-700/60">
+                <span id="shockElasticityMeta">Elasticity: -</span>
+                <button type="button" onclick="resetShockSliders()" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">รีเซ็ต</button>
+              </div>
             </div>
-            <p id="simCiBudget" class="text-[11px] text-slate-300 mt-1">กรอบงบ 95% CI: -</p>
-            <p id="simAdvice" class="text-[11px] text-white mt-1.5 leading-relaxed">-</p>
+
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="glass-sub rounded-xl p-2.5">
+                <p class="text-slate-400">พยากรณ์ฐาน (Baseline)</p>
+                <p id="shockBasePrice" class="text-base font-bold text-white mt-0.5">-</p>
+              </div>
+              <div class="glass-sub rounded-xl p-2.5 border-cyan-400/40">
+                <p class="text-cyan-300">ราคาจำลองใหม่ (What-If)</p>
+                <p id="shockNewPrice" class="text-base font-extrabold text-cyan-300 mt-0.5">-</p>
+              </div>
+            </div>
+            <div id="shockSummaryBox" class="rounded-xl p-2.5 bg-indigo-500/15 border border-indigo-400/35 text-[11px] text-slate-200 leading-relaxed">-</div>
+          </div>
+
+          <!-- TAB 3: Processing & Restaurant Margin Calculator -->
+          <div id="simPane_margin" class="hidden space-y-2.5">
+            <p class="text-[11px] text-slate-300">คำนวณต้นทุนเนื้อสุทธิหลังหักเปลือก/หัว/เครื่องใน และกำไรขั้นต้นสำหรับร้านอาหารหรือโรงแปรรูป</p>
+            <div class="glass-sub rounded-xl p-2.5 grid grid-cols-3 gap-2 text-xs">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">% เนื้อสุทธิ (Yield)</label>
+                <input id="marginYieldPct" type="number" min="20" max="100" value="65" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">ค่าน้ำแข็ง/ขนส่ง (บ./กก.)</label>
+                <input id="marginLogisCost" type="number" min="0" step="1" value="12" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">ราคาขายเนื้อ (บ./กก.)</label>
+                <input id="marginSellPrice" type="number" min="1" step="10" value="280" class="w-full bg-slate-900 border border-amber-400/40 rounded-lg px-2 py-1 text-xs font-bold text-amber-300" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="glass-sub rounded-xl p-2.5">
+                <p class="text-slate-400 text-[11px]">ต้นทุนเนื้อสุทธิจริง</p>
+                <p id="marginNetCost" class="text-base font-extrabold text-white mt-0.5">-</p>
+                <p id="marginNextNetCost" class="text-[10px] text-amber-300">เดือนหน้า: -</p>
+              </div>
+              <div class="glass-sub rounded-xl p-2.5 border-emerald-400/35">
+                <p class="text-emerald-300 text-[11px]">กำไรขั้นต้น (Gross Margin)</p>
+                <p id="marginGrossPct" class="text-base font-extrabold text-emerald-300 mt-0.5">-</p>
+                <p id="marginProfitPerKg" class="text-[10px] text-slate-300">- บ./กก.เนื้อ</p>
+              </div>
+            </div>
+            <div id="marginLotBox" class="rounded-xl p-2.5 bg-emerald-500/15 border border-emerald-400/30 text-[11px] text-slate-200 leading-relaxed">-</div>
           </div>
         </div>
       </div>
@@ -403,6 +564,101 @@
           </thead>
           <tbody id="benchmarkTableBody" class="divide-y divide-slate-800/70"></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4.5 (v4.3): CROSS-ZONE ARBITRAGE + 12-MONTH SEASONAL BUY-TIMING HEATMAP -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Cross-Zone Price Arbitrage -->
+      <div class="lg:col-span-5 glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base font-bold text-white">📍 เทียบราคาข้าม 4 น่านน้ำ (Arbitrage)</h3>
+            <p class="text-xs text-slate-400">จัดอันดับแหล่งรับซื้อถูกสุด–แพงสุดสำหรับ <span id="arbSpeciesLabel" class="text-amber-300 font-semibold">-</span></p>
+          </div>
+          <span id="arbSpreadBadge" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold">ส่วนต่าง -</span>
+        </div>
+        <div id="arbitrageList" class="space-y-2 text-xs"></div>
+        <p id="arbitrageTip" class="text-[11px] text-slate-300 mt-3 p-2.5 rounded-xl glass-sub leading-relaxed">-</p>
+      </div>
+
+      <!-- 12-Month Seasonal Best-Time-to-Buy Heatmap -->
+      <div class="lg:col-span-7 glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base font-bold text-white">🗓️ ปฏิทินความคุ้มค่า 12 เดือน (Seasonal Heatmap)</h3>
+            <p class="text-xs text-slate-400">ดัชนีราคาเฉลี่ยรายเดือนเทียบค่าเฉลี่ยทั้งปี (<span class="text-emerald-300">เขียว = ถูกน่าซื้อ</span> • <span class="text-rose-300">แดง = พีคแพง</span> • กรอบฟ้า = เดือนปัจจุบัน)</p>
+          </div>
+          <span id="heatmapZoneBadge" class="text-xs px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-semibold">โซน: ALL</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-center border-collapse text-[11px]" id="seasonalHeatmapTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4.8 (v4.3): MULTI-SPECIES INDEX (BASE=100) + 7-DAY MARINE FORECAST / SST / MOON PHASE -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Multi-Species Price Index (Base = 100) -->
+      <div class="lg:col-span-6 glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base font-bold text-white">📊 ดัชนีราคาเปรียบเทียบ 6 ชนิดสัตว์น้ำ (Base = 100)</h3>
+            <p class="text-xs text-slate-400">ปรับฐานทุกชนิดเท่ากับ 100 เมื่อ 24 เดือนก่อน เพื่อเทียบเงินเฟ้อและการเคลื่อนไหวร่วมกัน</p>
+          </div>
+          <span id="multiIdxZoneBadge" class="text-xs px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-200 font-semibold">24 เดือนล่าสุด</span>
+        </div>
+        <div class="h-72">
+          <canvas id="multiSpeciesIndexChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 7-Day Marine Forecast + SST + Lunar Moon Phase -->
+      <div class="lg:col-span-6 glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-white">🌊 พยากรณ์คลื่นลม 7 วัน • SST & ข้างขึ้น–ข้างแรม</h3>
+            <p class="text-xs text-slate-400">ดัชนีความปลอดภัยออกเรือ (Go/No-Go) แยกขนาดเรือ + ปฏิทินเรือไดหมึก</p>
+          </div>
+          <select id="marineStationSelect" onchange="renderMarine7DayAndMoon()" class="bg-slate-900 border border-cyan-400/40 text-xs text-cyan-200 rounded-xl px-2.5 py-1.5 focus:outline-none"></select>
+        </div>
+
+        <!-- SST & Lunar Today Summary Strip -->
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="glass-sub rounded-xl p-2.5 flex items-center gap-2.5">
+            <span class="text-2xl">🌡️</span>
+            <div>
+              <p class="text-[11px] text-slate-400">อุณหภูมิผิวน้ำทะเล (SST)</p>
+              <p id="sstCurrentVal" class="text-base font-extrabold text-cyan-300">- °C</p>
+              <p id="sstNote" class="text-[10px] text-slate-400">Open-Meteo Marine</p>
+            </div>
+          </div>
+          <div class="glass-sub rounded-xl p-2.5 flex items-center gap-2.5 border-indigo-400/30">
+            <span id="moonTodayEmoji" class="text-2xl">🌙</span>
+            <div>
+              <p class="text-[11px] text-indigo-200">ดิถีจันทร์วันนี้ & เรือไดหมึก</p>
+              <p id="moonTodayLabel" class="text-xs font-extrabold text-white">-</p>
+              <p id="moonSquidScore" class="text-[10px] text-amber-300">-</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7-Day Go/No-Go Forecast Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="border-b border-slate-700/80 text-slate-400 bg-slate-900/50">
+                <th class="py-1.5 px-2">วัน/ดิถีจันทร์</th>
+                <th class="py-1.5 px-2 text-right">คลื่นสูงสุด</th>
+                <th class="py-1.5 px-2 text-right">ลมสูงสุด</th>
+                <th class="py-1.5 px-2 text-center">เรือพื้นบ้าน (&lt;10 ม.)</th>
+                <th class="py-1.5 px-2 text-center">เรือพาณิชย์</th>
+              </tr>
+            </thead>
+            <tbody id="marine7dTableBody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+        <p id="moonSquidAdvice" class="text-[11px] text-indigo-200 bg-indigo-500/10 border border-indigo-400/25 rounded-xl p-2.5 leading-relaxed">-</p>
       </div>
     </section>
 
@@ -587,7 +843,7 @@
       <div class="lg:col-span-5 glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div>
           <h3 class="text-base font-bold text-white mb-1">📥 ศูนย์ดาวน์โหลดชุดข้อมูล & รายงานพยากรณ์</h3>
-          <p class="text-xs text-slate-400 mb-4">ดาวน์โหลดไฟล์ CSV และกราฟความละเอียดสูงที่อัปเดตอัตโนมัติจาก GitHub Actions v4.2</p>
+          <p class="text-xs text-slate-400 mb-4">ดาวน์โหลดไฟล์ CSV และกราฟความละเอียดสูงที่อัปเดตอัตโนมัติจาก GitHub Actions v4.3</p>
           <div class="space-y-2 text-xs">
             <a href="latest_forecast_report.csv" download class="flex items-center justify-between p-3 rounded-xl glass-sub hover:border-cyan-400/50 transition">
               <span>📄 latest_forecast_report.csv (สรุปค่าพยากรณ์ & 4 โมเดล 30 แถว)</span>
@@ -637,7 +893,7 @@
     <div class="glass-card rounded-2xl max-w-md w-full p-5 space-y-4">
       <div id="posterCaptureArea" class="rounded-2xl p-5 bg-gradient-to-br from-sky-900 via-slate-900 to-indigo-950 border-2 border-amber-400/60 text-white space-y-3">
         <div class="flex items-center justify-between text-xs text-cyan-300">
-          <span>🐟 FISHERY FORECAST & OCEAN PULSE v4.2</span>
+          <span>🐟 FISHERY FORECAST & OCEAN PULSE v4.3</span>
           <span id="posterDate">-</span>
         </div>
         <h4 id="posterTitle" class="text-xl font-extrabold text-amber-300">-</h4>
@@ -657,6 +913,58 @@
     </div>
   </div>
 
+  <!-- EXECUTIVE BRIEF PRINT / PDF MODAL (v4.3) -->
+  <div id="execReportModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="execReportPaper" class="bg-white text-slate-900 rounded-2xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 border-b-2 border-slate-900 pb-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-cyan-700">EXECUTIVE FISHERY INTELLIGENCE BRIEF • v4.3</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">รายงานสรุปพยากรณ์ราคาสัตว์น้ำและสถานะทะเลไทย</h2>
+          <p id="execBriefMeta" class="text-xs text-slate-600 mt-1">-</p>
+        </div>
+        <div class="no-print flex items-center gap-2">
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs shadow">🖨️ พิมพ์ / บันทึก PDF</button>
+          <button onclick="document.getElementById('execReportModal').classList.add('hidden')" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs">✕ ปิด</button>
+        </div>
+      </div>
+
+      <div id="execBriefKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+
+      <div>
+        <h3 class="text-sm font-extrabold text-slate-900 mb-2">1. สรุปพยากรณ์ราคาสัตว์น้ำ 6 ชนิดหลัก (เดือนถัดไป & ช่วงเชื่อมั่น 95% CI)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs border border-slate-300">
+            <thead>
+              <tr class="bg-slate-100 text-slate-800">
+                <th class="p-2 border border-slate-300">ชนิดสัตว์น้ำ</th>
+                <th class="p-2 border border-slate-300 text-right">ราคาล่าสุด</th>
+                <th class="p-2 border border-slate-300 text-right">พยากรณ์เดือนหน้า</th>
+                <th class="p-2 border border-slate-300 text-right">% เปลี่ยน</th>
+                <th class="p-2 border border-slate-300">โมเดลชนะเลิศ (MAPE)</th>
+              </tr>
+            </thead>
+            <tbody id="execBriefTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <h4 class="font-extrabold text-slate-900 mb-1.5">2. สถานะคลื่นลม & ดิถีจันทร์</h4>
+          <p id="execBriefMarine" class="text-slate-700 leading-relaxed">-</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+          <h4 class="font-extrabold text-amber-900 mb-1.5">3. ข้อเสนอแนะเชิงกลยุทธ์จัดซื้อ</h4>
+          <p id="execBriefAdvice" class="text-slate-800 leading-relaxed">-</p>
+        </div>
+      </div>
+
+      <p class="text-[10px] text-slate-500 border-t border-slate-200 pt-2">
+        สร้างอัตโนมัติจาก Unified Fishery Forecast & Ocean Pulse Thai v4.3 (SARIMAX Exog • Holt-Winters • Random Forest • Weighted Ensemble)
+      </p>
+    </div>
+  </div>
+
   <script>
     const CACHE_BUST = `?v=${Date.now()}`;
     let histData = [];
@@ -670,6 +978,8 @@
     let backtestChartInst = null;
     let mapeChartInst = null;
     let lagChartInst = null;
+    let multiSpeciesChartInst = null;
+    let watchlist = JSON.parse(localStorage.getItem("ocean_watchlist_v43") || "[]");
 
     let leafletMap = null;
     let currentBaseLayer = null;
@@ -862,8 +1172,20 @@
         currentSpecies = e.target.value;
         refreshAnalytics();
       });
-      document.getElementById('simQtyInput').addEventListener('input', updateProcurementSimulator);
+      document.getElementById('simQtyInput').addEventListener('input', () => {
+        updateProcurementSimulator();
+        updateWhatIfShock();
+        updateMarginCalculator();
+      });
+      document.getElementById('shockDieselSlider').addEventListener('input', updateWhatIfShock);
+      document.getElementById('shockYieldSlider').addEventListener('input', updateWhatIfShock);
+      ['marginYieldPct', 'marginLogisCost', 'marginSellPrice'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateMarginCalculator);
+      });
 
+      renderWatchlistUi();
+      renderMarine7DayAndMoon();
       refreshAnalytics();
     }
 
@@ -913,7 +1235,13 @@
       renderCharts(hRows, tRows, repRow);
       renderBacktestingChart();
       updateProcurementSimulator();
+      updateWhatIfShock();
+      syncDefaultSellPriceAndMargin(repRow);
       renderBenchmarkTable();
+      renderCrossZoneArbitrage();
+      renderSeasonalHeatmap();
+      renderMultiSpeciesIndexChart();
+      updateFavButtonState();
     }
 
     function setSimQty(qty) {
@@ -1624,11 +1952,11 @@
 
           if (warnings.length > 0) {
             banner.className = 'rounded-2xl px-4 py-3 border bg-amber-500/15 border-amber-400/40 text-amber-100 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2';
-            banner.innerHTML = `<div class="font-medium leading-relaxed">${warnings.map(w => escHtml(w)).join(' &nbsp;•&nbsp; ')}</div><span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/25 text-amber-200 font-semibold">v4.2 Data Health Check</span>`;
+            banner.innerHTML = `<div class="font-medium leading-relaxed">${warnings.map(w => escHtml(w)).join(' &nbsp;•&nbsp; ')}</div><span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/25 text-amber-200 font-semibold">v4.3 Data Health Check</span>`;
             banner.classList.remove('hidden');
           } else {
             banner.className = 'rounded-2xl px-4 py-2.5 border bg-emerald-500/10 border-emerald-400/30 text-emerald-200 text-xs flex flex-wrap items-center justify-between gap-2';
-            banner.innerHTML = `<div>✅ ข้อมูลราคาสัตว์น้ำล่าสุดถึง ${escHtml(data.meta.latest_price_date || '-')} • คลื่นลม ข่าว และราคาน้ำมันดีเซลเชื่อมต่อข้อมูลสด (Live) ครบถ้วน</div><span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">v4.2 All Systems Live</span>`;
+            banner.innerHTML = `<div>✅ ข้อมูลราคาสัตว์น้ำล่าสุดถึง ${escHtml(data.meta.latest_price_date || '-')} • คลื่นลม ข่าว และราคาน้ำมันดีเซลเชื่อมต่อข้อมูลสด (Live) ครบถ้วน</div><span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">v4.3 All Systems Live</span>`;
             banner.classList.remove('hidden');
           }
         }
@@ -1665,6 +1993,8 @@
         focusRadarPin(0, false);
       }
 
+      populateMarineStationSelector(data);
+      renderMarine7DayAndMoon();
       if (data.species_spotlight) renderSpeciesCard(data.species_spotlight);
 
       if (data.fish_dock_cafe) {
@@ -1868,6 +2198,581 @@
       link.href = canvas.toDataURL('image/png');
       link.click();
     }
+
+
+    // ================= v4.3 NEW MODULES =================
+    const THAI_MONTHS_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    const ZONE_CLOSED_MONTHS_MAP = {
+      ALL: [2, 3, 4],
+      UPPER_GULF: [2, 3, 4],
+      EASTERN_GULF: [6, 7, 8],
+      CENTRAL_LOWER_GULF: [2, 3, 4],
+      ANDAMAN: [4, 5, 6]
+    };
+
+    function switchSimTab(tab) {
+      ['proc', 'shock', 'margin'].forEach(t => {
+        const pane = document.getElementById(`simPane_${t}`);
+        const btn = document.getElementById(`simTabBtn_${t}`);
+        if (pane) pane.classList.toggle('hidden', t !== tab);
+        if (btn) {
+          btn.classList.toggle('active', t === tab);
+          btn.classList.toggle('text-slate-300', t !== tab);
+        }
+      });
+      if (tab === 'shock') updateWhatIfShock();
+      if (tab === 'margin') updateMarginCalculator();
+    }
+
+    function getElasticityPair(zoneEn, spTh) {
+      const key = `${zoneEn}|${spTh}`;
+      if (newsPayload && newsPayload.price_elasticities && newsPayload.price_elasticities[key]) {
+        return newsPayload.price_elasticities[key];
+      }
+      // Client-side fallback from report correlation if JSON hasn't refreshed to v4.3 yet
+      const rep = reportData.find(r => r.zone_en === zoneEn && r.species_th === spTh);
+      const rY = rep ? Number(rep.yield_price_corr || -0.3) : -0.3;
+      const rD = rep ? Number(rep.diesel_price_corr || 0.25) : 0.25;
+      return {
+        yield_elasticity: Number(Math.max(-0.65, Math.min(-0.08, rY * 0.55)).toFixed(3)),
+        diesel_pct_per_thb: Number(Math.max(0.004, Math.min(0.022, Math.abs(rD) * 0.025 + 0.004)).toFixed(4)),
+        n_obs: 48
+      };
+    }
+
+    function resetShockSliders() {
+      document.getElementById('shockDieselSlider').value = 0;
+      document.getElementById('shockYieldSlider').value = 0;
+      updateWhatIfShock();
+    }
+
+    function updateWhatIfShock() {
+      const repRow = getCurrentReportRow();
+      if (!repRow) return;
+      const dDelta = Number(document.getElementById('shockDieselSlider')?.value || 0);
+      const yPct = Number(document.getElementById('shockYieldSlider')?.value || 0);
+      const qty = Math.max(1, Number(document.getElementById('simQtyInput')?.value || 500));
+
+      document.getElementById('shockDieselVal').textContent = `${dDelta >= 0 ? '+' : ''}${dDelta.toFixed(1)} บ./ลิตร`;
+      document.getElementById('shockYieldVal').textContent = `${yPct >= 0 ? '+' : ''}${yPct}%`;
+
+      const el = getElasticityPair(currentZone, currentSpecies);
+      const baseNext = Number(repRow.next_month_forecast_thb);
+      const yieldFactor = Math.pow(Math.max(0.2, 1 + yPct / 100), el.yield_elasticity);
+      const dieselFactor = Math.exp(el.diesel_pct_per_thb * dDelta);
+      const newPrice = Math.max(10, baseNext * yieldFactor * dieselFactor);
+      const deltaPct = ((newPrice - baseNext) / Math.max(baseNext, 0.01)) * 100;
+      const budgetDiff = (newPrice - baseNext) * qty;
+
+      document.getElementById('shockElasticityMeta').textContent = `ε(จับ)=${el.yield_elasticity.toFixed(2)} • β(ดีเซล)=+${(el.diesel_pct_per_thb * 100).toFixed(2)}%/บ.`;
+      document.getElementById('shockBasePrice').textContent = `${baseNext.toFixed(2)} บ./กก.`;
+      document.getElementById('shockNewPrice').textContent = `${newPrice.toFixed(2)} บ./กก. (${deltaPct >= 0 ? '+' : ''}${deltaPct.toFixed(1)}%)`;
+
+      const box = document.getElementById('shockSummaryBox');
+      if (Math.abs(deltaPct) < 0.2) {
+        box.textContent = 'เลื่อนสไลเดอร์ดีเซลหรือปริมาณจับด้านบน เพื่อทดสอบแรงกระแทกต้นทุน (Stress Test) สำหรับล็อตสั่งซื้อของคุณ';
+      } else {
+        const dirText = budgetDiff >= 0 ? `ต้นทุนล็อต ${fmtMoney(qty)} กก. จะเพิ่มขึ้น +${fmtMoney(budgetDiff)} บาท` : `ต้นทุนล็อต ${fmtMoney(qty)} กก. จะลดลง ${fmtMoney(Math.abs(budgetDiff))} บาท`;
+        box.innerHTML = `<strong>ผลจำลองสถานการณ์:</strong> หากดีเซลเปลี่ยน <b>${dDelta >= 0 ? '+' : ''}${dDelta} บ.</b> และปริมาณจับเปลี่ยน <b>${yPct >= 0 ? '+' : ''}${yPct}%</b> ราคาคาดการณ์จะขยับเป็น <b>${newPrice.toFixed(2)} บ./กก.</b> (${dirText})`;
+      }
+    }
+
+    function syncDefaultSellPriceAndMargin(repRow) {
+      const sellEl = document.getElementById('marginSellPrice');
+      if (sellEl && repRow) {
+        const suggested = Math.round((Number(repRow.latest_price_thb) / 0.65 + 15) * 1.25 / 10) * 10;
+        if (!sellEl.dataset.userEdited) sellEl.value = Math.max(50, suggested);
+      }
+      updateMarginCalculator();
+    }
+
+    function updateMarginCalculator() {
+      const repRow = getCurrentReportRow();
+      if (!repRow) return;
+      const yieldPct = Math.max(15, Math.min(100, Number(document.getElementById('marginYieldPct')?.value || 65)));
+      const logis = Math.max(0, Number(document.getElementById('marginLogisCost')?.value || 12));
+      const sell = Math.max(1, Number(document.getElementById('marginSellPrice')?.value || 280));
+      const qty = Math.max(1, Number(document.getElementById('simQtyInput')?.value || 500));
+
+      const rawNow = Number(repRow.latest_price_thb);
+      const rawNext = Number(repRow.next_month_forecast_thb);
+      const netCostNow = (rawNow + logis) / (yieldPct / 100);
+      const netCostNext = (rawNext + logis) / (yieldPct / 100);
+      const profitNow = sell - netCostNow;
+      const marginPctNow = (profitNow / sell) * 100;
+      const netMeatKg = qty * (yieldPct / 100);
+      const totalProfitNow = profitNow * netMeatKg;
+      const totalProfitNext = (sell - netCostNext) * netMeatKg;
+
+      document.getElementById('marginNetCost').textContent = `${netCostNow.toFixed(2)} บ./กก.`;
+      document.getElementById('marginNextNetCost').textContent = `เดือนหน้าคาด: ${netCostNext.toFixed(2)} บ./กก.`;
+      const gmEl = document.getElementById('marginGrossPct');
+      gmEl.textContent = `${marginPctNow.toFixed(1)}%`;
+      gmEl.className = marginPctNow >= 20 ? 'text-base font-extrabold text-emerald-300 mt-0.5' : (marginPctNow >= 0 ? 'text-base font-extrabold text-amber-300 mt-0.5' : 'text-base font-extrabold text-rose-400 mt-0.5');
+      document.getElementById('marginProfitPerKg').textContent = `${profitNow >= 0 ? '+' : ''}${profitNow.toFixed(2)} บ./กก.เนื้อสุทธิ`;
+
+      document.getElementById('marginLotBox').innerHTML =
+        `รับซื้อวัตถุดิบ <b>${fmtMoney(qty)} กก.</b> ได้เนื้อสุทธิ <b>${fmtMoney(netMeatKg)} กก.</b> • กำไรรวมวันนี้ <b>${fmtMoney(totalProfitNow)} บ.</b> (เดือนหน้าคาด <b>${fmtMoney(totalProfitNext)} บ.</b>)`;
+    }
+
+    // Cross-Zone Arbitrage
+    function renderCrossZoneArbitrage() {
+      const subZones = reportData.filter(r => r.species_th === currentSpecies && r.zone_en !== 'ALL');
+      document.getElementById('arbSpeciesLabel').textContent = currentSpecies;
+      const listEl = document.getElementById('arbitrageList');
+      if (!subZones.length) {
+        listEl.innerHTML = '<p class="text-slate-400">ไม่พบข้อมูลแยกโซน</p>';
+        return;
+      }
+      const sorted = [...subZones].sort((a, b) => Number(a.latest_price_thb) - Number(b.latest_price_thb));
+      const minP = Number(sorted[0].latest_price_thb);
+      const maxP = Number(sorted[sorted.length - 1].latest_price_thb);
+      const spread = maxP - minP;
+      const spreadPct = minP > 0 ? (spread / minP) * 100 : 0;
+
+      document.getElementById('arbSpreadBadge').textContent = `ส่วนต่าง ${spread.toFixed(1)} บ./กก. (${spreadPct.toFixed(1)}%)`;
+
+      listEl.innerHTML = sorted.map((r, idx) => {
+        const p = Number(r.latest_price_thb);
+        const fc = Number(r.next_month_forecast_thb);
+        const pctWidth = maxP > 0 ? Math.max(25, (p / maxP) * 100) : 50;
+        const isBest = idx === 0;
+        const isCur = r.zone_en === currentZone;
+        return `
+          <div onclick="jumpToZone('${r.zone_en}')" class="cursor-pointer glass-sub rounded-xl p-2.5 hover:border-cyan-400/50 transition ${isCur ? 'border-cyan-400/70 bg-cyan-500/10' : ''}">
+            <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isBest ? 'bg-emerald-500/25 text-emerald-300' : 'bg-slate-800 text-slate-300'}">#${idx + 1}</span>
+                <span class="font-bold text-white">${escHtml(r.zone_th)}</span>
+                ${isBest ? '<span class="text-[10px] text-emerald-300 font-semibold">✨ ถูกสุด</span>' : ''}
+              </div>
+              <div class="text-right">
+                <span class="font-extrabold text-white">${p.toFixed(2)} บ.</span>
+                <span class="text-[10px] text-amber-300 ml-1">→ เดือนหน้า ${fc.toFixed(1)}</span>
+              </div>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full rounded-full ${isBest ? 'bg-emerald-400' : (idx === sorted.length - 1 ? 'bg-rose-400' : 'bg-cyan-400')}" style="width:${pctWidth.toFixed(1)}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('arbitrageTip').innerHTML =
+        `💡 <b>จุดคุ้มค่า:</b> ซื้อ <b>${escHtml(currentSpecies)}</b> จากโซน <b class="text-emerald-300">${escHtml(sorted[0].zone_th)}</b> (${minP.toFixed(1)} บ./กก.) ถูกกว่าโซน ${escHtml(sorted[sorted.length - 1].zone_th)} อยู่ <b>${spread.toFixed(1)} บ./กก.</b> (หากค่าขนส่งห้องเย็นข้ามภาคต่ำกว่า ${(spread * 0.7).toFixed(1)} บ./กก. จะคุ้มค่ากว่าทันที)`;
+    }
+
+    function jumpToZone(z) {
+      currentZone = z;
+      document.getElementById('zoneSelect').value = z;
+      highlightActiveMarineZone(z);
+      refreshAnalytics();
+    }
+
+    // 12-Month Seasonal Heatmap
+    function renderSeasonalHeatmap() {
+      const table = document.getElementById('seasonalHeatmapTable');
+      const zoneRows = histData.filter(r => r.zone_en === currentZone);
+      const repRow = getCurrentReportRow();
+      document.getElementById('heatmapZoneBadge').textContent = `โซน: ${repRow ? repRow.zone_th : currentZone}`;
+      if (!zoneRows.length) {
+        table.innerHTML = '<tr><td class="p-4 text-slate-400">ไม่มีข้อมูลรายเดือน</td></tr>';
+        return;
+      }
+
+      const speciesList = ['ปลาทู', 'กุ้งแชบ๊วย', 'ปูม้า', 'ปลาหมึกกล้วย', 'ปลาอินทรี', 'ปลาทรายแดง'];
+      const curMonth = new Date().getMonth() + 1;
+      const closedMs = ZONE_CLOSED_MONTHS_MAP[currentZone] || [2, 3, 4];
+
+      let thead = `<thead><tr class="text-slate-300 border-b border-slate-700/80"><th class="py-2 px-2 text-left">ชนิดสัตว์น้ำ</th>`;
+      for (let m = 1; m <= 12; m++) {
+        const isClosed = closedMs.includes(m);
+        const isCur = m === curMonth;
+        thead += `<th class="py-2 px-1 ${isCur ? 'text-cyan-300 font-extrabold underline' : ''}" title="${isClosed ? 'ช่วงปิดอ่าวของโซนนี้' : ''}">${THAI_MONTHS_SHORT[m - 1]}${isClosed ? '<span class="block text-[8px] text-rose-400">ปิดอ่าว</span>' : ''}</th>`;
+      }
+      thead += '</tr></thead>';
+
+      let tbody = '<tbody class="divide-y divide-slate-800/60">';
+      speciesList.forEach(sp => {
+        const spRows = zoneRows.filter(r => r.species_th === sp && Number(r.price_thb_kg) > 0);
+        const overallAvg = spRows.length ? spRows.reduce((s, r) => s + Number(r.price_thb_kg), 0) / spRows.length : 0;
+        const isSel = sp === currentSpecies;
+        tbody += `<tr class="${isSel ? 'bg-cyan-500/10' : ''}"><td onclick="selectSpecies('${sp}')" class="cursor-pointer py-2 px-2 text-left font-bold ${isSel ? 'text-amber-300' : 'text-white'} whitespace-nowrap">${escHtml(sp)}</td>`;
+
+        for (let m = 1; m <= 12; m++) {
+          const mRows = spRows.filter(r => Number(r.month) === m);
+          if (!mRows.length || overallAvg <= 0) {
+            tbody += '<td class="p-1 text-slate-600">-</td>';
+            continue;
+          }
+          const mAvg = mRows.reduce((s, r) => s + Number(r.price_thb_kg), 0) / mRows.length;
+          const idxVal = (mAvg / overallAvg) * 100;
+          let bg = 'bg-slate-800/70 text-slate-200';
+          if (idxVal <= 95) bg = 'bg-emerald-500/35 text-emerald-100 font-bold';
+          else if (idxVal <= 98.5) bg = 'bg-emerald-500/20 text-emerald-200';
+          else if (idxVal >= 105) bg = 'bg-rose-500/40 text-rose-100 font-bold';
+          else if (idxVal >= 101.5) bg = 'bg-amber-500/30 text-amber-100';
+
+          const curRing = m === curMonth ? 'ring-1 ring-cyan-400' : '';
+          tbody += `<td class="p-0.5"><div onclick="selectSpecies('${sp}')" class="hm-cell cursor-pointer rounded-md py-1.5 px-0.5 ${bg} ${curRing}" title="${sp} เดือน${THAI_MONTHS_SHORT[m-1]}: เฉลี่ย ${mAvg.toFixed(1)} บ./กก. (${idxVal.toFixed(0)}% ของเฉลี่ยทั้งปี)">${mAvg.toFixed(0)}</div></td>`;
+        }
+        tbody += '</tr>';
+      });
+      tbody += '</tbody>';
+      table.innerHTML = thead + tbody;
+    }
+
+    // Multi-Species Index Chart (Base = 100)
+    function renderMultiSpeciesIndexChart() {
+      const ctx = document.getElementById('multiSpeciesIndexChart');
+      if (!ctx) return;
+      const zoneRows = histData.filter(r => r.zone_en === currentZone);
+      const dates = [...new Set(zoneRows.map(r => r.date))].sort().slice(-24);
+      if (!dates.length) return;
+
+      const palette = [
+        { sp: 'ปลาทู', color: '#38bdf8' },
+        { sp: 'กุ้งแชบ๊วย', color: '#f59e0b' },
+        { sp: 'ปูม้า', color: '#f43f5e' },
+        { sp: 'ปลาหมึกกล้วย', color: '#a855f7' },
+        { sp: 'ปลาอินทรี', color: '#10b981' },
+        { sp: 'ปลาทรายแดง', color: '#fb7185' }
+      ];
+
+      const datasets = palette.map(item => {
+        const spMap = {};
+        zoneRows.filter(r => r.species_th === item.sp).forEach(r => { spMap[r.date] = Number(r.price_thb_kg); });
+        const firstVal = dates.map(d => spMap[d]).find(v => v && v > 0) || 1;
+        const vals = dates.map(d => spMap[d] ? Number(((spMap[d] / firstVal) * 100).toFixed(1)) : null);
+        return {
+          label: item.sp,
+          data: vals,
+          borderColor: item.color,
+          backgroundColor: item.color,
+          borderWidth: item.sp === currentSpecies ? 3 : 1.7,
+          pointRadius: item.sp === currentSpecies ? 2.5 : 0,
+          tension: 0.3
+        };
+      });
+
+      if (multiSpeciesChartInst) multiSpeciesChartInst.destroy();
+      multiSpeciesChartInst = new Chart(ctx, {
+        type: 'line',
+        data: { labels: dates.map(d => d.slice(0, 7)), datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { color: '#cbd5e1', boxWidth: 10, font: { family: 'Prompt', size: 11 } } },
+            tooltip: { callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y} (Base=100)` } }
+          },
+          scales: {
+            x: { ticks: { color: '#94a3b8', maxRotation: 45, font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.08)' } },
+            y: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(148,163,184,0.12)' }, title: { display: true, text: 'ดัชนีราคา (Base = 100)', color: '#94a3b8', font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    // 7-Day Marine Forecast + SST + Moon Phase
+    function computeClientMoonCalendar(days = 7) {
+      const synodic = 29.53058867;
+      const refUtc = Date.UTC(2000, 0, 6, 18, 14, 0);
+      const wd = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+      const out = [];
+      for (let i = 0; i < days; i++) {
+        const dt = new Date(Date.now() + i * 86400000);
+        const age = (((dt.getTime() - refUtc) / 86400000) % synodic + synodic) % synodic;
+        const illum = Number(((1 - Math.cos(2 * Math.PI * (age / synodic))) * 50).toFixed(1));
+        let emoji = '🌔', phase_th = 'ข้างขึ้น';
+        if (age < 1.2 || age >= 28.3) { emoji = '🌑'; phase_th = 'เดือนมืด (แรม 15 ค่ำ)'; }
+        else if (age < 6.4) { emoji = '🌒'; phase_th = `ขึ้น ${Math.max(1, Math.min(7, Math.round(age)))} ค่ำ`; }
+        else if (age < 8.4) { emoji = '🌓'; phase_th = 'ขึ้น 8 ค่ำ'; }
+        else if (age < 13.8) { emoji = '🌔'; phase_th = `ขึ้น ${Math.max(9, Math.min(14, Math.round(age)))} ค่ำ`; }
+        else if (age < 15.8) { emoji = '🌕'; phase_th = 'วันเพ็ญ (ขึ้น 15 ค่ำ)'; }
+        else if (age < 21.1) { emoji = '🌖'; phase_th = `แรม ${Math.max(1, Math.min(7, Math.round(age - 14.8)))} ค่ำ`; }
+        else if (age < 23.1) { emoji = '🌗'; phase_th = 'แรม 8 ค่ำ'; }
+        else { emoji = '🌘'; phase_th = `แรม ${Math.max(9, Math.min(14, Math.round(age - 14.8)))} ค่ำ`; }
+
+        const squid_score = illum <= 25 ? 'ดีเยี่ยม (เดือนมืด)' : (illum <= 65 ? 'ปานกลาง' : 'ต่ำ (เดือนหงาย)');
+        const squid_advice = illum <= 25
+          ? 'น้ำมืดสนิท แสงไฟล่อหมึกทำงานเต็มประสิทธิภาพ เหมาะออกเรือไดหมึกมากที่สุด'
+          : (illum <= 65
+            ? 'แสงจันทร์ปานกลาง ออกเรือไดหมึกได้ตามปกติ เน้นช่วงก่อนจันทร์ขึ้นหรือหลังจันทร์ตก'
+            : 'แสงจันทร์สว่างมาก หมึกกระจายตัวไม่ค่อยเข้าไฟ เรือไดหมึกมักจับได้น้อย อุปทานอาจตึงตัว');
+        const dd = String(dt.getDate()).padStart(2, '0');
+        const mm = String(dt.getMonth() + 1).padStart(2, '0');
+        out.push({
+          date: `${dt.getFullYear()}-${mm}-${dd}`,
+          day_short: `${wd[dt.getDay()]} ${dd}/${mm}`,
+          illumination_pct: illum,
+          emoji,
+          phase_th,
+          squid_score,
+          squid_advice
+        });
+      }
+      return { today: out[0], days_7d: out };
+    }
+
+    function badgeSafetyHtml(st) {
+      if (!st) return '-';
+      const cls = st.color === 'rose'
+        ? 'bg-rose-500/25 text-rose-200 border-rose-400/40'
+        : (st.color === 'amber' ? 'bg-amber-500/25 text-amber-200 border-amber-400/40' : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/35');
+      return `<span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${cls}">${escHtml(st.label)}</span>`;
+    }
+
+    function clientBoatSafety(waveM, windKmh) {
+      const small = (waveM >= 1.5 || windKmh >= 30) ? { label: 'งดออกเรือ', color: 'rose' }
+        : ((waveM >= 1.0 || windKmh >= 20) ? { label: 'ระมัดระวัง', color: 'amber' } : { label: 'ออกเรือได้', color: 'emerald' });
+      const comm = (waveM >= 2.5 || windKmh >= 48) ? { label: 'เสี่ยงสูง', color: 'rose' }
+        : ((waveM >= 1.8 || windKmh >= 35) ? { label: 'เฝ้าระวัง', color: 'amber' } : { label: 'เดินเรือปกติ', color: 'emerald' });
+      return { small, comm };
+    }
+
+    function populateMarineStationSelector(data) {
+      const sel = document.getElementById('marineStationSelect');
+      if (!sel || !data || !data.marine_weather) return;
+      sel.innerHTML = data.marine_weather.map((w, idx) =>
+        `<option value="${idx}">📍 ${escHtml(w.province)} (${w.wave_height_m} ม.)</option>`
+      ).join('');
+    }
+
+    function renderMarine7DayAndMoon() {
+      const moonCal = (newsPayload && newsPayload.moon_calendar) ? newsPayload.moon_calendar : computeClientMoonCalendar(7);
+      if (moonCal && moonCal.today) {
+        document.getElementById('moonTodayEmoji').textContent = moonCal.today.emoji;
+        document.getElementById('moonTodayLabel').textContent = `${moonCal.today.phase_th} (${moonCal.today.illumination_pct}%)`;
+        document.getElementById('moonSquidScore').textContent = `ไดหมึก: ${moonCal.today.squid_score}`;
+        document.getElementById('moonSquidAdvice').innerHTML = `🦑 <b>คำแนะนำเรือไดหมึกวันนี้:</b> ${escHtml(moonCal.today.squid_advice)}`;
+      }
+
+      const stations = (newsPayload && newsPayload.marine_weather) ? newsPayload.marine_weather : [];
+      const selIdx = Number(document.getElementById('marineStationSelect')?.value || 0);
+      const st = stations[selIdx] || stations[0];
+      const tbody = document.getElementById('marine7dTableBody');
+      if (!st) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-3 text-center text-slate-400">กำลังโหลดข้อมูลคลื่นลม 7 วัน...</td></tr>';
+        return;
+      }
+
+      const sstVal = st.sst_c !== undefined ? Number(st.sst_c).toFixed(1) : '29.2';
+      document.getElementById('sstCurrentVal').textContent = `${sstVal} °C`;
+      document.getElementById('sstNote').textContent = st.sst_is_live
+        ? `🟢 SST สด จ.${st.province}`
+        : `จ.${st.province} (อัปเดต SST สดในรอบ daily-pulse ถัดไป)`;
+
+      let days7 = st.forecast_7d;
+      if (!days7 || !days7.length) {
+        days7 = moonCal.days_7d.map((m, i) => {
+          const w = Number((st.wave_height_m * (1 + (i % 3 - 1) * 0.08)).toFixed(2));
+          const wd = Number((st.wind_kmh * (1 + (i % 3 - 1) * 0.06)).toFixed(1));
+          const s = clientBoatSafety(w, wd);
+          return { date: m.date, wave_max_m: w, wind_max_kmh: wd, small_boat: s.small, commercial_boat: s.comm };
+        });
+      }
+
+      tbody.innerHTML = days7.slice(0, 7).map((d, idx) => {
+        const mDay = moonCal.days_7d[idx] || { day_short: d.date.slice(5), emoji: '🌙', phase_th: '' };
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-1.5 px-2 whitespace-nowrap"><span class="font-bold text-white">${escHtml(mDay.day_short)}</span> <span class="text-slate-400" title="${escHtml(mDay.phase_th)}">${mDay.emoji}</span></td>
+            <td class="py-1.5 px-2 text-right font-semibold ${d.wave_max_m >= 1.5 ? 'text-rose-300' : 'text-cyan-200'}">${Number(d.wave_max_m).toFixed(2)} ม.</td>
+            <td class="py-1.5 px-2 text-right text-slate-300">${Number(d.wind_max_kmh).toFixed(1)} กม./ชม.</td>
+            <td class="py-1.5 px-2 text-center">${badgeSafetyHtml(d.small_boat)}</td>
+            <td class="py-1.5 px-2 text-center">${badgeSafetyHtml(d.commercial_boat)}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    // Personal Watchlist (localStorage)
+    function saveWatchlistStorage() {
+      localStorage.setItem('ocean_watchlist_v43', JSON.stringify(watchlist));
+    }
+
+    function updateFavButtonState() {
+      const btn = document.getElementById('favToggleBtn');
+      if (!btn) return;
+      const exists = watchlist.some(w => w.zone === currentZone && w.species === currentSpecies);
+      btn.textContent = exists ? '★ อยู่ในโปรด' : '☆ บันทึกโปรด';
+      btn.className = exists
+        ? 'px-2.5 py-2 rounded-xl bg-amber-400/25 border border-amber-400 text-xs font-bold text-amber-200 transition'
+        : 'px-2.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/35 text-xs font-semibold text-amber-300 transition';
+    }
+
+    function toggleFavoriteCurrent() {
+      const idx = watchlist.findIndex(w => w.zone === currentZone && w.species === currentSpecies);
+      if (idx >= 0) {
+        watchlist.splice(idx, 1);
+      } else {
+        const rep = getCurrentReportRow();
+        const defTarget = rep ? Math.round(Number(rep.latest_price_thb) * 0.95) : null;
+        watchlist.push({ zone: currentZone, species: currentSpecies, target: defTarget });
+      }
+      saveWatchlistStorage();
+      renderWatchlistUi();
+      updateFavButtonState();
+    }
+
+    function saveCurrentWithTarget() {
+      const val = Number(document.getElementById('targetPriceInput')?.value || 0);
+      const target = val > 0 ? val : null;
+      const idx = watchlist.findIndex(w => w.zone === currentZone && w.species === currentSpecies);
+      if (idx >= 0) watchlist[idx].target = target;
+      else watchlist.push({ zone: currentZone, species: currentSpecies, target });
+      document.getElementById('targetPriceInput').value = '';
+      saveWatchlistStorage();
+      renderWatchlistUi();
+      updateFavButtonState();
+    }
+
+    function removeWatchlistItem(idx) {
+      watchlist.splice(idx, 1);
+      saveWatchlistStorage();
+      renderWatchlistUi();
+      updateFavButtonState();
+    }
+
+    function jumpToWatchItem(z, sp) {
+      currentZone = z;
+      currentSpecies = sp;
+      document.getElementById('zoneSelect').value = z;
+      document.getElementById('speciesSelect').value = sp;
+      highlightActiveMarineZone(z);
+      refreshAnalytics();
+    }
+
+    function renderWatchlistUi() {
+      const el = document.getElementById('watchlistItems');
+      document.getElementById('watchlistCountBadge').textContent = `${watchlist.length} รายการ`;
+      if (!watchlist.length) {
+        el.innerHTML = '<p class="text-[11px] text-slate-400 p-2 rounded-xl glass-sub">ยังไม่มีรายการโปรด กดปุ่ม <b>☆ บันทึกโปรด</b> หรือ <b>+ เพิ่มคู่ปัจจุบัน</b> เพื่อติดตามราคาเป้าหมาย</p>';
+        return;
+      }
+      el.innerHTML = watchlist.map((w, idx) => {
+        const rep = reportData.find(r => r.zone_en === w.zone && r.species_th === w.species);
+        const curP = rep ? Number(rep.latest_price_thb) : null;
+        const hit = (curP !== null && w.target && curP <= w.target);
+        const statusTag = w.target
+          ? (hit ? `<span class="text-emerald-300 font-bold">✅ ถึงเป้า ≤${w.target}</span>` : `<span class="text-slate-400">เป้า ≤${w.target}</span>`)
+          : '';
+        return `
+          <div class="glass-sub rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
+            <button onclick="jumpToWatchItem('${w.zone}','${w.species}')" class="text-left flex-1 truncate">
+              <span class="font-bold text-white">${escHtml(w.species)}</span>
+              <span class="text-[10px] text-cyan-300 ml-1">(${escHtml(rep ? rep.zone_th : w.zone)})</span>
+              <span class="text-[11px] text-amber-300 font-bold ml-1.5">${curP !== null ? curP.toFixed(1) + ' บ.' : '-'}</span>
+              <span class="text-[10px] ml-1">${statusTag}</span>
+            </button>
+            <button onclick="removeWatchlistItem(${idx})" class="text-slate-400 hover:text-rose-400 text-xs px-1" title="ลบ">✕</button>
+          </div>`;
+      }).join('');
+    }
+
+    // Quick Insight Query Engine (Zero-API)
+    function runQuickInsight(intent) {
+      const ansEl = document.getElementById('quickInsightAnswer');
+      const nat = reportData.filter(r => r.zone_en === 'ALL');
+      if (intent === 'cheapest_drop' && nat.length) {
+        const best = [...nat].sort((a, b) => Number(a.expected_change_pct) - Number(b.expected_change_pct))[0];
+        ansEl.innerHTML = `📉 <b>สัตว์น้ำที่คาดราคาลดลงแรงสุดเดือนหน้า (ภาพรวมประเทศ):</b> <b class="text-emerald-300">${escHtml(best.species_th)}</b> จาก ${Number(best.latest_price_thb).toFixed(2)} → <b>${Number(best.next_month_forecast_thb).toFixed(2)} บ./กก.</b> (${Number(best.expected_change_pct).toFixed(2)}%) ด้วยโมเดล ${escHtml(best.best_model)}`;
+      } else if (intent === 'highest_spike' && nat.length) {
+        const top = [...nat].sort((a, b) => Number(b.expected_change_pct) - Number(a.expected_change_pct))[0];
+        ansEl.innerHTML = `📈 <b>สัตว์น้ำที่เสี่ยงราคาพุ่งแรงสุดเดือนหน้า:</b> <b class="text-amber-300">${escHtml(top.species_th)}</b> จาก ${Number(top.latest_price_thb).toFixed(2)} → <b>${Number(top.next_month_forecast_thb).toFixed(2)} บ./กก.</b> (+${Number(top.expected_change_pct).toFixed(2)}%) แนะนำพิจารณาล็อกสต็อกล่วงหน้า`;
+      } else if (intent === 'rough_sea') {
+        const ws = (newsPayload && newsPayload.marine_weather) ? [...newsPayload.marine_weather] : [];
+        if (ws.length) {
+          ws.sort((a, b) => b.wave_height_m - a.wave_height_m);
+          const top = ws[0];
+          const warnCount = ws.filter(w => w.wave_height_m >= 1.5).length;
+          ansEl.innerHTML = `🌊 <b>จุดคลื่นสูงที่สุดวันนี้:</b> <b class="text-rose-300">จ.${escHtml(top.province)}</b> คลื่น ${top.wave_height_m} ม. ลม ${top.wind_kmh} กม./ชม. (พบสถานีคลื่น ≥1.5 ม. จำนวน ${warnCount}/${ws.length} สถานี)`;
+        }
+      } else if (intent === 'squid_moon') {
+        const m = (newsPayload && newsPayload.moon_calendar) ? newsPayload.moon_calendar.today : computeClientMoonCalendar(1).today;
+        ansEl.innerHTML = `🌙 <b>ดิถีจันทร์วันนี้ ${m.emoji} ${escHtml(m.phase_th)} (ความสว่าง ${m.illumination_pct}%):</b> ระดับเรือไดหมึก <b>${escHtml(m.squid_score)}</b> — ${escHtml(m.squid_advice)}`;
+      } else if (intent === 'best_model' && reportData.length) {
+        const counts = {};
+        reportData.forEach(r => { counts[r.best_model] = (counts[r.best_model] || 0) + 1; });
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        const avgMape = reportData.reduce((s, r) => s + Number(r.model_mape_pct), 0) / reportData.length;
+        ansEl.innerHTML = `🏆 <b>สถิติโมเดลชนะเลิศจากทั้งหมด ${reportData.length} คู่โซน–ชนิด:</b> ${sorted.map(([m, c]) => `<b>${escHtml(m)}</b> (${c})`).join(' • ')} | ค่าเฉลี่ย MAPE รวม <b>${avgMape.toFixed(2)}%</b>`;
+      }
+    }
+
+    function runFreeTextInsight() {
+      const q = (document.getElementById('quickQueryInput')?.value || '').trim();
+      const ansEl = document.getElementById('quickInsightAnswer');
+      if (!q) return;
+      const speciesList = ['ปลาทู', 'กุ้งแชบ๊วย', 'ปูม้า', 'ปลาหมึกกล้วย', 'ปลาอินทรี', 'ปลาทรายแดง'];
+      const hitSp = speciesList.find(s => q.includes(s) || (s === 'ปลาหมึกกล้วย' && q.includes('หมึก')) || (s === 'กุ้งแชบ๊วย' && q.includes('กุ้ง')));
+      if (hitSp) {
+        const sub = reportData.filter(r => r.species_th === hitSp && r.zone_en !== 'ALL').sort((a, b) => Number(a.latest_price_thb) - Number(b.latest_price_thb));
+        const allR = reportData.find(r => r.species_th === hitSp && r.zone_en === 'ALL');
+        if (allR && sub.length) {
+          ansEl.innerHTML = `🐟 <b>สรุป ${escHtml(hitSp)}:</b> ราคาเฉลี่ยประเทศ <b>${Number(allR.latest_price_thb).toFixed(2)} บ./กก.</b> (เดือนหน้าคาด <b>${Number(allR.next_month_forecast_thb).toFixed(2)} บ.</b>, ${Number(allR.expected_change_pct) >= 0 ? '+' : ''}${Number(allR.expected_change_pct).toFixed(1)}%) • ถูกสุดที่โซน <b class="text-emerald-300">${escHtml(sub[0].zone_th)}</b> (${Number(sub[0].latest_price_thb).toFixed(1)} บ.) แพงสุดที่ ${escHtml(sub[sub.length - 1].zone_th)} (${Number(sub[sub.length - 1].latest_price_thb).toFixed(1)} บ.)`;
+          return;
+        }
+      }
+      if (q.includes('ดีเซล') || q.includes('น้ำมัน')) {
+        const d = newsPayload?.meta?.live_diesel_thb || '-';
+        ansEl.innerHTML = `⛽ <b>ราคาน้ำมันดีเซลอ้างอิงล่าสุด:</b> <b>${d} บ./ลิตร</b> (${escHtml(newsPayload?.meta?.diesel_source || 'Oil API')}) — สามารถทดสอบผลกระทบดีเซลขึ้นลงได้ที่แท็บ <b>⚡ What-If</b> ด้านล่าง`;
+      } else if (q.includes('ปิดอ่าว')) {
+        const czs = (newsPayload?.closed_season_zones || []).filter(z => z.active_now);
+        ansEl.innerHTML = czs.length
+          ? `🚫 <b>เขตปิดอ่าวที่มีผลบังคับใช้เดือนนี้:</b> ${czs.map(z => escHtml(z.name)).join(' • ')}`
+          : `✅ <b>เดือนนี้ยังไม่ตรงช่วงประกาศปิดอ่าวหลัก 4 โซน</b> (สามารถกดเปิดชั้นข้อมูลเขตปิดอ่าวบนแผนที่ Leaflet ด้านล่างเพื่อดูช่วงเวลาทั้งหมดได้)`;
+      } else if (q.includes('คลื่น') || q.includes('ลม') || q.includes('เรือ')) {
+        runQuickInsight('rough_sea');
+      } else if (q.includes('หมึก') || q.includes('จันทร์') || q.includes('ข้างขึ้น') || q.includes('ข้างแรม')) {
+        runQuickInsight('squid_moon');
+      } else {
+        runQuickInsight('cheapest_drop');
+      }
+    }
+
+    // Executive Brief Print / PDF Modal
+    function openExecutiveBriefModal() {
+      const repRow = getCurrentReportRow();
+      const natRows = reportData.filter(r => r.zone_en === 'ALL');
+      const updated = newsPayload?.meta?.updated_at || new Date().toLocaleString('th-TH');
+      const diesel = newsPayload?.meta?.live_diesel_thb ? `${Number(newsPayload.meta.live_diesel_thb).toFixed(2)} บ./ลิตร` : '-';
+      const avgMape = reportData.length ? (reportData.reduce((s, r) => s + Number(r.model_mape_pct), 0) / reportData.length).toFixed(2) : '-';
+
+      document.getElementById('execBriefMeta').textContent = `อัปเดตเมื่อ ${updated} • ราคาล่าสุดถึง ${newsPayload?.meta?.latest_price_date || (repRow?.latest_date || '-')} • น้ำมันดีเซล ${diesel}`;
+
+      document.getElementById('execBriefKpis').innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200"><p class="text-slate-500">รายการที่เลือกดู</p><p class="font-extrabold text-slate-900 text-sm mt-0.5">${escHtml(currentSpecies)}</p><p class="text-[10px] text-slate-600">${escHtml(repRow?.zone_th || currentZone)}</p></div>
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200"><p class="text-slate-500">พยากรณ์เดือนหน้า</p><p class="font-extrabold text-amber-700 text-sm mt-0.5">${repRow ? Number(repRow.next_month_forecast_thb).toFixed(2) : '-'} บ./กก.</p><p class="text-[10px] text-slate-600">95% CI: ${repRow ? Number(repRow.lower_95_thb).toFixed(1) + '-' + Number(repRow.upper_95_thb).toFixed(1) : '-'}</p></div>
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200"><p class="text-slate-500">ความแม่นยำรวม 30 คู่</p><p class="font-extrabold text-emerald-700 text-sm mt-0.5">MAPE ${avgMape}%</p><p class="text-[10px] text-slate-600">ประชัน 4 โมเดลอัตโนมัติ</p></div>
+        <div class="p-3 rounded-xl bg-slate-100 border border-slate-200"><p class="text-slate-500">คลื่นสูงสุดวันนี้</p><p class="font-extrabold text-cyan-700 text-sm mt-0.5">${newsPayload?.sea_mood?.max_wave_m ?? '-'} เมตร</p><p class="text-[10px] text-slate-600">${escHtml(newsPayload?.sea_mood?.label || '-')}</p></div>
+      `;
+
+      document.getElementById('execBriefTableBody').innerHTML = natRows.map(r => {
+        const chg = Number(r.expected_change_pct);
+        return `
+          <tr>
+            <td class="p-2 border border-slate-300 font-bold">${escHtml(r.species_th)}</td>
+            <td class="p-2 border border-slate-300 text-right">${Number(r.latest_price_thb).toFixed(2)} บ.</td>
+            <td class="p-2 border border-slate-300 text-right font-bold">${Number(r.next_month_forecast_thb).toFixed(2)} บ.</td>
+            <td class="p-2 border border-slate-300 text-right font-bold ${chg <= 0 ? 'text-emerald-700' : 'text-amber-700'}">${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%</td>
+            <td class="p-2 border border-slate-300">${escHtml(r.best_model)} (${Number(r.model_mape_pct).toFixed(2)}%)</td>
+          </tr>`;
+      }).join('');
+
+      const moon = (newsPayload && newsPayload.moon_calendar) ? newsPayload.moon_calendar.today : computeClientMoonCalendar(1).today;
+      document.getElementById('execBriefMarine').textContent =
+        `${newsPayload?.sea_mood?.summary || '-'} | ดิถีจันทร์วันนี้: ${moon.phase_th} (สว่าง ${moon.illumination_pct}%) — ระดับเรือไดหมึก: ${moon.squid_score}`;
+      document.getElementById('execBriefAdvice').textContent = repRow ? repRow.advisory_insight : '-';
+
+      document.getElementById('execReportModal').classList.remove('hidden');
+    }
+
+    document.addEventListener('input', (e) => {
+      if (e.target && e.target.id === 'marginSellPrice') {
+        e.target.dataset.userEdited = '1';
+      }
+    });
 
     window.addEventListener('DOMContentLoaded', initDashboard);
   </script>

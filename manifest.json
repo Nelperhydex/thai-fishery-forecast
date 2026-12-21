@@ -1,0 +1,20 @@
+{
+  "name": "ระบบพยากรณ์ราคาสัตว์น้ำเศรษฐกิจ & เรดาร์ประมงไทย v4.3",
+  "short_name": "Fishery Radar",
+  "description": "ระบบพยากรณ์ราคาสัตว์น้ำเศรษฐกิจ 6 ชนิด 5 โซนน่านน้ำ พร้อมแผนที่คลื่นลม 7 วัน SST ข้างขึ้น-ข้างแรม และจำลองต้นทุนจัดซื้อ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#041222",
+  "theme_color": "#06b6d4",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
