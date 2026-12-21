@@ -198,7 +198,7 @@
 
   <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
 
-    <!-- DATA FRESHNESS & TELEMETRY STATUS BANNER (v4.2) -->
+    <!-- DATA FRESHNESS & TELEMETRY STATUS BANNER (v4.3) -->
     <section id="dataHealthBanner" class="hidden rounded-2xl px-4 py-3 border text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2"></section>
 
     <!-- SEA MOOD, LIVE MARINE TELEMETRY & DIESEL BANNER -->
@@ -363,7 +363,7 @@
       </div>
     </section>
 
-    <!-- SECTION 2.5 (v4.2): BACKTESTING ACCURACY + PROCUREMENT COST SIMULATOR -->
+    <!-- SECTION 2.5 (v4.3): BACKTESTING ACCURACY + PROCUREMENT COST SIMULATOR -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <!-- Backtesting Chart -->
       <div class="lg:col-span-7 glass-card rounded-2xl p-4 sm:p-5">
@@ -2203,10 +2203,10 @@
     // ================= v4.3 NEW MODULES =================
     const THAI_MONTHS_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
     const ZONE_CLOSED_MONTHS_MAP = {
-      ALL: [2, 3, 4],
-      UPPER_GULF: [2, 3, 4],
+      ALL: [2, 3, 4, 5],
+      UPPER_GULF: [6, 7, 8, 9],
       EASTERN_GULF: [6, 7, 8],
-      CENTRAL_LOWER_GULF: [2, 3, 4],
+      CENTRAL_LOWER_GULF: [2, 3, 4, 5],
       ANDAMAN: [4, 5, 6]
     };
 
@@ -2277,11 +2277,18 @@
       }
     }
 
+    const userMarginSellPrices = {};
+
     function syncDefaultSellPriceAndMargin(repRow) {
       const sellEl = document.getElementById('marginSellPrice');
       if (sellEl && repRow) {
-        const suggested = Math.round((Number(repRow.latest_price_thb) / 0.65 + 15) * 1.25 / 10) * 10;
-        if (!sellEl.dataset.userEdited) sellEl.value = Math.max(50, suggested);
+        const key = `${currentZone}|${currentSpecies}`;
+        if (userMarginSellPrices[key] !== undefined) {
+          sellEl.value = userMarginSellPrices[key];
+        } else {
+          const suggested = Math.round((Number(repRow.latest_price_thb) / 0.65 + 15) * 1.25 / 10) * 10;
+          sellEl.value = Math.max(50, suggested);
+        }
       }
       updateMarginCalculator();
     }
@@ -2343,7 +2350,7 @@
             <div class="flex items-center justify-between mb-1">
               <div class="flex items-center gap-1.5">
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isBest ? 'bg-emerald-500/25 text-emerald-300' : 'bg-slate-800 text-slate-300'}">#${idx + 1}</span>
-                <span class="font-bold text-white">${escHtml(r.zone_th)}</span>
+                <span class="font-bold text-white">${escHtml(r.zone_th)}</span><span class="text-[10px] text-slate-400">(${escHtml((r.latest_date || "").slice(0, 7))})</span>
                 ${isBest ? '<span class="text-[10px] text-emerald-300 font-semibold">✨ ถูกสุด</span>' : ''}
               </div>
               <div class="text-right">
@@ -2357,8 +2364,12 @@
           </div>`;
       }).join('');
 
+      const datesSet = new Set(sorted.map(r => r.latest_date).filter(Boolean));
+      const dateNote = datesSet.size > 1
+        ? ` <span class="text-amber-300">(หมายเหตุ: วันที่ข้อมูลแต่ละโซนไม่ตรงกัน — ตรวจเทียบช่วงเวลาด้วย)</span>`
+        : '';
       document.getElementById('arbitrageTip').innerHTML =
-        `💡 <b>จุดคุ้มค่า:</b> ซื้อ <b>${escHtml(currentSpecies)}</b> จากโซน <b class="text-emerald-300">${escHtml(sorted[0].zone_th)}</b> (${minP.toFixed(1)} บ./กก.) ถูกกว่าโซน ${escHtml(sorted[sorted.length - 1].zone_th)} อยู่ <b>${spread.toFixed(1)} บ./กก.</b> (หากค่าขนส่งห้องเย็นข้ามภาคต่ำกว่า ${(spread * 0.7).toFixed(1)} บ./กก. จะคุ้มค่ากว่าทันที)`;
+        `💡 <b>จุดคุ้มค่า:</b> ซื้อ <b>${escHtml(currentSpecies)}</b> จากโซน <b class="text-emerald-300">${escHtml(sorted[0].zone_th)}</b> (${minP.toFixed(1)} บ./กก. ณ ${escHtml(sorted[0].latest_date || '-')}) ถูกกว่าโซน ${escHtml(sorted[sorted.length - 1].zone_th)} (${maxP.toFixed(1)} บ./กก. ณ ${escHtml(sorted[sorted.length - 1].latest_date || '-')}) อยู่ <b>${spread.toFixed(1)} บ./กก.</b>${dateNote}`;
     }
 
     function jumpToZone(z) {
@@ -2381,7 +2392,7 @@
 
       const speciesList = ['ปลาทู', 'กุ้งแชบ๊วย', 'ปูม้า', 'ปลาหมึกกล้วย', 'ปลาอินทรี', 'ปลาทรายแดง'];
       const curMonth = new Date().getMonth() + 1;
-      const closedMs = ZONE_CLOSED_MONTHS_MAP[currentZone] || [2, 3, 4];
+      const closedMs = ZONE_CLOSED_MONTHS_MAP[currentZone] || [2, 3, 4, 5];
 
       let thead = `<thead><tr class="text-slate-300 border-b border-slate-700/80"><th class="py-2 px-2 text-left">ชนิดสัตว์น้ำ</th>`;
       for (let m = 1; m <= 12; m++) {
@@ -2396,7 +2407,7 @@
         const spRows = zoneRows.filter(r => r.species_th === sp && Number(r.price_thb_kg) > 0);
         const overallAvg = spRows.length ? spRows.reduce((s, r) => s + Number(r.price_thb_kg), 0) / spRows.length : 0;
         const isSel = sp === currentSpecies;
-        tbody += `<tr class="${isSel ? 'bg-cyan-500/10' : ''}"><td onclick="selectSpecies('${sp}')" class="cursor-pointer py-2 px-2 text-left font-bold ${isSel ? 'text-amber-300' : 'text-white'} whitespace-nowrap">${escHtml(sp)}</td>`;
+        tbody += `<tr class="${isSel ? 'bg-cyan-500/10' : ''}"><td onclick="selectSpeciesRow('${sp}')" class="cursor-pointer py-2 px-2 text-left font-bold ${isSel ? 'text-amber-300' : 'text-white'} whitespace-nowrap">${escHtml(sp)}</td>`;
 
         for (let m = 1; m <= 12; m++) {
           const mRows = spRows.filter(r => Number(r.month) === m);
@@ -2413,7 +2424,7 @@
           else if (idxVal >= 101.5) bg = 'bg-amber-500/30 text-amber-100';
 
           const curRing = m === curMonth ? 'ring-1 ring-cyan-400' : '';
-          tbody += `<td class="p-0.5"><div onclick="selectSpecies('${sp}')" class="hm-cell cursor-pointer rounded-md py-1.5 px-0.5 ${bg} ${curRing}" title="${sp} เดือน${THAI_MONTHS_SHORT[m-1]}: เฉลี่ย ${mAvg.toFixed(1)} บ./กก. (${idxVal.toFixed(0)}% ของเฉลี่ยทั้งปี)">${mAvg.toFixed(0)}</div></td>`;
+          tbody += `<td class="p-0.5"><div onclick="selectSpeciesRow('${sp}')" class="hm-cell cursor-pointer rounded-md py-1.5 px-0.5 ${bg} ${curRing}" title="${sp} เดือน${THAI_MONTHS_SHORT[m-1]}: เฉลี่ย ${mAvg.toFixed(1)} บ./กก. (${idxVal.toFixed(0)}% ของเฉลี่ยทั้งปี)">${mAvg.toFixed(0)}</div></td>`;
         }
         tbody += '</tr>';
       });
@@ -2450,6 +2461,7 @@
           backgroundColor: item.color,
           borderWidth: item.sp === currentSpecies ? 3 : 1.7,
           pointRadius: item.sp === currentSpecies ? 2.5 : 0,
+          spanGaps: true,
           tension: 0.3
         };
       });
@@ -2770,7 +2782,9 @@
 
     document.addEventListener('input', (e) => {
       if (e.target && e.target.id === 'marginSellPrice') {
-        e.target.dataset.userEdited = '1';
+        const key = `${currentZone}|${currentSpecies}`;
+        const v = Number(e.target.value);
+        if (v > 0) userMarginSellPrices[key] = v;
       }
     });
 

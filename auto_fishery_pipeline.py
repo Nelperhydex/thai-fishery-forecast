@@ -60,10 +60,10 @@ NEWS_JSON = "latest_fishery_news.json"
 SUB_ZONES = ["UPPER_GULF", "EASTERN_GULF", "CENTRAL_LOWER_GULF", "ANDAMAN"]
 
 ZONE_META = {
-    "ALL": {"zone_th": "ภาพรวมทั้งประเทศ", "closed_months": [2, 3, 4]},
-    "UPPER_GULF": {"zone_th": "อ่าวไทยตอนบน", "closed_months": [2, 3, 4]},
+    "ALL": {"zone_th": "ภาพรวมทั้งประเทศ", "closed_months": [2, 3, 4, 5]},
+    "UPPER_GULF": {"zone_th": "อ่าวไทยตอนบน", "closed_months": [6, 7, 8, 9]},
     "EASTERN_GULF": {"zone_th": "อ่าวไทยฝั่งตะวันออก", "closed_months": [6, 7, 8]},
-    "CENTRAL_LOWER_GULF": {"zone_th": "อ่าวไทยตอนกลางและตอนล่าง", "closed_months": [2, 3, 4]},
+    "CENTRAL_LOWER_GULF": {"zone_th": "อ่าวไทยตอนกลางและตอนล่าง", "closed_months": [2, 3, 4, 5]},
     "ANDAMAN": {"zone_th": "ทะเลอันดามัน", "closed_months": [4, 5, 6]},
 }
 
@@ -419,28 +419,54 @@ def ingest_external_monthly_data(df_hist, live_diesel_price):
         return df_hist, 0
 
     cleaned_rows = []
-    for _, row in df_new.iterrows():
+    def _parse_num(v):
+        if v is None or (isinstance(v, float) and np.isnan(v)):
+            return np.nan
+        s = re.sub(r"[^0-9.-]", "", str(v).strip())
+        if not s or s in ("-", "."):
+            return np.nan
         try:
-            dt = pd.to_datetime(row["date"]).replace(day=1)
+            return float(s)
         except Exception:
+            return np.nan
+
+    def _parse_month_date(v):
+        s = str(v).strip()
+        if not s or s.lower() in ("nan", "nat", "none"):
+            return None
+        m_be = re.match(r"^(25[5-9][0-9])[-/](0?[1-9]|1[0-2])(?:[-/](0?[1-9]|[12][0-9]|3[01]))?$", s)
+        if m_be:
+            ce_y = int(m_be.group(1)) - 543
+            return pd.Timestamp(year=ce_y, month=int(m_be.group(2)), day=1)
+        dt = pd.to_datetime(s, errors="coerce")
+        if pd.isna(dt):
+            return None
+        return dt.replace(day=1)
+
+    df_new.columns = [str(c).replace("\ufeff", "").strip() for c in df_new.columns]
+    for _, row in df_new.iterrows():
+        dt = _parse_month_date(row.get("date", ""))
+        if dt is None:
             continue
-        zone_en = str(row["zone_en"]).strip().upper()
-        sp_th = str(row["species_th"]).strip()
+        zone_en = str(row.get("zone_en", "")).strip().upper()
+        sp_th = str(row.get("species_th", "")).strip()
         if zone_en not in ZONE_META or sp_th not in SPECIES_META:
             continue
-        price = float(row["price_thb_kg"])
+        price = _parse_num(row.get("price_thb_kg", np.nan))
         if np.isnan(price) or price <= 0:
             continue
 
         yield_estimated = False
-        if "yield_tons" in row and pd.notna(row["yield_tons"]) and float(row["yield_tons"]) > 0:
-            yld = float(row["yield_tons"])
+        yld_parsed = _parse_num(row.get("yield_tons", np.nan))
+        if np.isfinite(yld_parsed) and yld_parsed > 0:
+            yld = float(yld_parsed)
         else:
             same_m = df_hist[(df_hist["zone_en"] == zone_en) & (df_hist["species_th"] == sp_th) & (df_hist["month"] == dt.month)]
             yld = float(same_m["yield_tons"].mean()) if not same_m.empty else 500.0
             yield_estimated = True
 
-        diesel = float(row["diesel_price_thb"]) if ("diesel_price_thb" in row and pd.notna(row["diesel_price_thb"])) else live_diesel_price
+        diesel_parsed = _parse_num(row.get("diesel_price_thb", np.nan))
+        diesel = float(diesel_parsed) if np.isfinite(diesel_parsed) and diesel_parsed > 0 else live_diesel_price
         is_closed = 1 if dt.month in ZONE_META[zone_en]["closed_months"] else 0
         raw_src = str(row.get("data_source", "Live Monthly Update")).strip() or "Live Monthly Update"
         if yield_estimated and "(Estimated Yield)" not in raw_src:
@@ -578,7 +604,7 @@ def build_future_exog(g_train, zone_en, steps, live_diesel=None):
     last_dt = g_train["date_dt"].iloc[-1]
     diesel_hist = g_train["diesel_price_thb"].values.astype(float)
     base_diesel = float(live_diesel) if live_diesel is not None else float(diesel_hist[-1])
-    closed_m = ZONE_META.get(zone_en, {}).get("closed_months", [2, 3, 4])
+    closed_m = ZONE_META.get(zone_en, {}).get("closed_months", [2, 3, 4, 5])
 
     env_drift = os.environ.get("DIESEL_FORECAST_DRIFT", "").strip()
     if env_drift:
@@ -615,6 +641,54 @@ def extract_exog_matrix(g):
     ])
 
 
+def _is_forecast_stable(mean, ci_low, ci_high, series):
+    if not (np.all(np.isfinite(mean)) and np.all(np.isfinite(ci_low)) and np.all(np.isfinite(ci_high))):
+        return False
+    s_min = float(np.min(series))
+    s_max = float(np.max(series))
+    last_v = float(series[-1])
+    if np.min(mean) <= max(1.0, s_min * 0.55) or np.max(mean) > s_max * 1.35:
+        return False
+    if abs(float(mean[0]) - last_v) / max(last_v, 1.0) > 0.22:
+        return False
+    return True
+
+
+def _sanitize_ci(mean, ci_low, ci_high, series):
+    last_v = float(series[-1])
+    diff_std = float(np.std(np.diff(series))) if len(series) > 2 else last_v * 0.04
+    max_half = np.maximum(mean * 0.35, 3.0 * diff_std * np.sqrt(np.arange(1, len(mean) + 1)))
+    lo = np.maximum(np.maximum(ci_low, mean - max_half), np.maximum(1.0, mean * 0.55))
+    hi = np.minimum(ci_high, mean + max_half)
+    hi = np.maximum(hi, mean + 0.5)
+    lo = np.minimum(lo, mean - 0.5)
+    return mean, np.maximum(lo, 1.0), hi
+
+
+def regularize_monthly_group(g, zone_en):
+    """Reindex irregular monthly series onto a continuous MS calendar grid for seasonal models."""
+    g_obs = g.sort_values("date_dt").drop_duplicates(subset=["date_dt"], keep="last").reset_index(drop=True)
+    full_idx = pd.date_range(start=g_obs["date_dt"].min(), end=g_obs["date_dt"].max(), freq="MS")
+    if len(full_idx) == len(g_obs) and (g_obs["date_dt"].values == full_idx.values).all():
+        g_reg = g_obs.copy()
+        g_reg["_is_observed"] = True
+        return g_reg
+    obs_dates = set(g_obs["date_dt"].tolist())
+    g_reg = g_obs.set_index("date_dt").reindex(full_idx)
+    g_reg.index.name = "date_dt"
+    for col in ["price_thb_kg", "yield_tons", "diesel_price_thb"]:
+        g_reg[col] = pd.to_numeric(g_reg[col], errors="coerce").interpolate(method="linear").ffill().bfill()
+    g_reg = g_reg.reset_index()
+    g_reg["date"] = g_reg["date_dt"].dt.strftime("%Y-%m-%d")
+    g_reg["year"] = g_reg["date_dt"].dt.year
+    g_reg["month"] = g_reg["date_dt"].dt.month
+    closed_m = ZONE_META.get(zone_en, {}).get("closed_months", [2, 3, 4, 5])
+    g_reg["is_closed_season"] = g_reg["month"].apply(lambda m: 1 if int(m) in closed_m else 0)
+    g_reg["data_source"] = g_reg["data_source"].ffill().bfill()
+    g_reg["_is_observed"] = g_reg["date_dt"].isin(obs_dates)
+    return g_reg
+
+
 def fit_predict_sarimax(series, exog_train, exog_future, steps=6):
     try:
         ex_tr_num = exog_train[:, :2]
@@ -622,79 +696,65 @@ def fit_predict_sarimax(series, exog_train, exog_future, steps=6):
         mu = ex_tr_num.mean(axis=0)
         sd = ex_tr_num.std(axis=0)
         sd[sd < 1e-6] = 1.0
-        # v4.3 Fix: Clip standardized continuous regressors [-2.5, 2.5] SD and retain binary is_closed_season unclipped
         ex_tr_scaled = np.clip((ex_tr_num - mu) / sd, -2.5, 2.5)
         ex_fu_scaled = np.clip((ex_fu_num - mu) / sd, -2.5, 2.5)
-
         if exog_train.shape[1] >= 3 and np.ptp(exog_train[:, 2]) > 0:
             ex_tr = np.hstack([ex_tr_scaled, exog_train[:, 2:3]])
             ex_fu = np.hstack([ex_fu_scaled, exog_future[:, 2:3]])
         else:
             ex_tr = ex_tr_scaled
             ex_fu = ex_fu_scaled
-
         model = SARIMAX(
-            series,
-            exog=ex_tr,
-            order=(1, 1, 1),
-            seasonal_order=(1, 1, 0, 12),
-            enforce_stationarity=False,
-            enforce_invertibility=False,
+            series, exog=ex_tr, order=(1, 1, 1), seasonal_order=(1, 1, 0, 12),
+            enforce_stationarity=False, enforce_invertibility=False,
         )
         res = model.fit(disp=False, maxiter=120)
         fc = res.get_forecast(steps=steps, exog=ex_fu)
         mean = np.asarray(fc.predicted_mean, dtype=float)
         ci = np.asarray(fc.conf_int(alpha=0.05), dtype=float)
-        if (
-            np.any(np.isnan(mean))
-            or np.max(mean) > np.max(series) * 1.35
-            or np.min(mean) <= 0
-            or abs(mean[0] - series[-1]) / max(series[-1], 1.0) > 0.20
-        ):
-            raise ValueError("SARIMAX unstable or out-of-bounds")
-        return mean, np.maximum(ci[:, 0], 1.0), ci[:, 1]
+        if not _is_forecast_stable(mean, ci[:, 0], ci[:, 1], series):
+            raise ValueError("SARIMAX (exog) unstable")
+        return _sanitize_ci(mean, ci[:, 0], ci[:, 1], series)
     except Exception:
         try:
             model = SARIMAX(
-                series,
-                order=(1, 1, 1),
-                seasonal_order=(1, 1, 0, 12),
-                enforce_stationarity=False,
-                enforce_invertibility=False,
+                series, order=(1, 1, 1), seasonal_order=(1, 1, 0, 12),
+                enforce_stationarity=False, enforce_invertibility=False,
             )
-            res = model.fit(disp=False)
+            res = model.fit(disp=False, maxiter=100)
             fc = res.get_forecast(steps=steps)
             mean = np.asarray(fc.predicted_mean, dtype=float)
             ci = np.asarray(fc.conf_int(alpha=0.05), dtype=float)
-            return mean, np.maximum(ci[:, 0], 1.0), ci[:, 1]
+            if not _is_forecast_stable(mean, ci[:, 0], ci[:, 1], series):
+                raise ValueError("SARIMAX (univariate) unstable")
+            return _sanitize_ci(mean, ci[:, 0], ci[:, 1], series)
         except Exception:
             last_val = float(series[-1])
             mean = np.repeat(last_val, steps)
             std = float(np.std(np.diff(series))) if len(series) > 2 else last_val * 0.03
-            margin = 1.96 * std * np.sqrt(np.arange(1, steps + 1))
-            return mean, np.maximum(mean - margin, 1.0), mean + margin
+            margin = 1.96 * max(std, last_val * 0.015) * np.sqrt(np.arange(1, steps + 1))
+            return _sanitize_ci(mean, mean - margin, mean + margin, series)
 
 
 def fit_predict_hw(series, steps=6):
     try:
         model = ExponentialSmoothing(
-            series,
-            trend="add",
-            damped_trend=True,
-            seasonal="add",
-            seasonal_periods=12,
-            initialization_method="estimated",
+            series, trend="add", damped_trend=True, seasonal="add",
+            seasonal_periods=12, initialization_method="estimated",
         )
         res = model.fit(optimized=True)
         mean = np.asarray(res.forecast(steps), dtype=float)
         resid_std = float(np.std(res.resid)) if len(res.resid) > 2 else float(np.std(series)) * 0.03
-        margin = 1.96 * resid_std * np.sqrt(1 + 0.15 * np.arange(1, steps + 1))
-        return mean, np.maximum(mean - margin, 1.0), mean + margin
+        margin = 1.96 * max(resid_std, float(np.mean(series)) * 0.015) * np.sqrt(1 + 0.15 * np.arange(1, steps + 1))
+        lo, hi = mean - margin, mean + margin
+        if not _is_forecast_stable(mean, lo, hi, series):
+            raise ValueError("Holt-Winters unstable")
+        return _sanitize_ci(mean, lo, hi, series)
     except Exception:
         last_val = float(series[-1])
         mean = np.repeat(last_val, steps)
         margin = np.repeat(last_val * 0.05, steps)
-        return mean, mean - margin, mean + margin
+        return _sanitize_ci(mean, mean - margin, mean + margin, series)
 
 
 def fit_predict_rf_exog(series, months, exog_train, exog_future, steps=6):
@@ -760,22 +820,21 @@ def run_econometric_forecasting(live_diesel_price):
     report_rows, ts_rows, new_log_rows, backtest_seed_rows = [], [], [], []
     groups = df.groupby(["zone_en", "zone_th", "species_th", "species_en"], sort=False)
 
-    for (zone_en, zone_th, sp_th, sp_en), g in groups:
-        g = g.sort_values("date_dt").reset_index(drop=True)
+    for (zone_en, zone_th, sp_th, sp_en), g_raw in groups:
+        g_raw = g_raw.sort_values("date_dt").reset_index(drop=True)
+        latest_dt = g_raw["date_dt"].iloc[-1]
+        latest_date_str = latest_dt.strftime("%Y-%m-%d")
+        latest_price = float(g_raw["price_thb_kg"].iloc[-1])
+        data_source = str(g_raw["data_source"].iloc[-1])
+        r_val, p_val = safe_pearsonr(g_raw["yield_tons"].values.astype(float), g_raw["price_thb_kg"].values.astype(float))
+        corr_sig = "Significant (p < 0.05)" if p_val < 0.05 else "Not Significant (p >= 0.05)"
+        r_diesel, _ = safe_pearsonr(g_raw["diesel_price_thb"].values.astype(float), g_raw["price_thb_kg"].values.astype(float))
+        g = regularize_monthly_group(g_raw, zone_en)
         prices = g["price_thb_kg"].values.astype(float)
         yields = g["yield_tons"].values.astype(float)
         diesel = g["diesel_price_thb"].values.astype(float)
         months = g["month"].values.astype(int)
         exog_all = extract_exog_matrix(g)
-
-        latest_dt = g["date_dt"].iloc[-1]
-        latest_date_str = latest_dt.strftime("%Y-%m-%d")
-        latest_price = float(prices[-1])
-        data_source = str(g["data_source"].iloc[-1])
-
-        r_val, p_val = safe_pearsonr(yields, prices)
-        corr_sig = "Significant (p < 0.05)" if p_val < 0.05 else "Not Significant (p >= 0.05)"
-        r_diesel, _ = safe_pearsonr(diesel, prices)
 
         r_lag1, _ = safe_pearsonr(yields[:-1], prices[1:]) if len(prices) > 3 else (0.0, 1.0)
         r_lag2, _ = safe_pearsonr(yields[:-2], prices[2:]) if len(prices) > 4 else (0.0, 1.0)
@@ -823,6 +882,8 @@ def run_econometric_forecasting(live_diesel_price):
 
         val_winner_tuple = val_preds.get(best_model, (p_ens_val, ens_lo_val, ens_hi_val))
         for k in range(holdout):
+            if not bool(g["_is_observed"].iloc[-holdout + k]):
+                continue
             t_dt_str = g["date_dt"].iloc[-holdout + k].strftime("%Y-%m-%d")
             r_dt_str = g["date_dt"].iloc[-holdout - 1].strftime("%Y-%m-%d")
             fc_v = round(float(val_winner_tuple[0][k]), 2)
@@ -976,7 +1037,14 @@ def reconcile_history_log(df_hist, new_log_rows, backtest_seed_rows):
             combined.at[idx, "abs_error_thb"] = err
             combined.at[idx, "ape_pct"] = ape
 
-    reconciled = combined[combined["actual_price_thb"].notna()].drop_duplicates(
+    reconciled = combined[combined["actual_price_thb"].notna()].copy()
+    max_bt_date = reconciled[reconciled["run_date"].astype(str).str.startswith("Backtest-")]["run_date"].max()
+    if pd.notna(max_bt_date):
+        reconciled = reconciled[
+            (~reconciled["run_date"].astype(str).str.startswith("Backtest-"))
+            | (reconciled["run_date"] == max_bt_date)
+        ]
+    reconciled = reconciled.drop_duplicates(
         subset=["run_date", "target_date", "zone_en", "species_th"], keep="last"
     )
     pending = combined[combined["actual_price_thb"].isna()].sort_values("run_date").drop_duplicates(

@@ -1678,33 +1678,33 @@
   },
   "price_elasticities": {
     "ALL|กุ้งแชบ๊วย": {
-      "yield_elasticity": -0.2128,
-      "diesel_pct_per_thb": 0.0028,
+      "yield_elasticity": -0.1554,
+      "diesel_pct_per_thb": 0.002,
       "n_obs": 52
     },
     "ALL|ปลาทรายแดง": {
-      "yield_elasticity": -0.1696,
+      "yield_elasticity": -0.2073,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 54
     },
     "ALL|ปลาทู": {
-      "yield_elasticity": -0.4414,
+      "yield_elasticity": -0.4586,
       "diesel_pct_per_thb": 0.0079,
       "n_obs": 55
     },
     "ALL|ปลาหมึกกล้วย": {
-      "yield_elasticity": -0.2434,
-      "diesel_pct_per_thb": 0.0082,
+      "yield_elasticity": -0.2149,
+      "diesel_pct_per_thb": 0.0085,
       "n_obs": 54
     },
     "ALL|ปลาอินทรี": {
-      "yield_elasticity": -0.0733,
-      "diesel_pct_per_thb": 0.0027,
+      "yield_elasticity": -0.0933,
+      "diesel_pct_per_thb": 0.002,
       "n_obs": 52
     },
     "ALL|ปูม้า": {
-      "yield_elasticity": -0.1491,
-      "diesel_pct_per_thb": 0.002,
+      "yield_elasticity": -0.1184,
+      "diesel_pct_per_thb": 0.0026,
       "n_obs": 54
     },
     "ANDAMAN|กุ้งแชบ๊วย": {
@@ -1738,32 +1738,32 @@
       "n_obs": 48
     },
     "CENTRAL_LOWER_GULF|กุ้งแชบ๊วย": {
-      "yield_elasticity": -0.2072,
+      "yield_elasticity": -0.2316,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 48
     },
     "CENTRAL_LOWER_GULF|ปลาทรายแดง": {
-      "yield_elasticity": -0.3308,
+      "yield_elasticity": -0.3747,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 48
     },
     "CENTRAL_LOWER_GULF|ปลาทู": {
-      "yield_elasticity": -0.4732,
+      "yield_elasticity": -0.4761,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 48
     },
     "CENTRAL_LOWER_GULF|ปลาหมึกกล้วย": {
-      "yield_elasticity": -0.3102,
+      "yield_elasticity": -0.3111,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 48
     },
     "CENTRAL_LOWER_GULF|ปลาอินทรี": {
-      "yield_elasticity": -0.1739,
+      "yield_elasticity": -0.2417,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 48
     },
     "CENTRAL_LOWER_GULF|ปูม้า": {
-      "yield_elasticity": -0.1929,
+      "yield_elasticity": -0.2272,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 48
     },
@@ -1798,32 +1798,32 @@
       "n_obs": 48
     },
     "UPPER_GULF|กุ้งแชบ๊วย": {
-      "yield_elasticity": -0.1001,
+      "yield_elasticity": -0.0867,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 48
     },
     "UPPER_GULF|ปลาทรายแดง": {
-      "yield_elasticity": -0.1595,
+      "yield_elasticity": -0.1243,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 51
     },
     "UPPER_GULF|ปลาทู": {
-      "yield_elasticity": -0.3666,
+      "yield_elasticity": -0.4514,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 51
     },
     "UPPER_GULF|ปลาหมึกกล้วย": {
-      "yield_elasticity": -0.2077,
+      "yield_elasticity": -0.2128,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 51
     },
     "UPPER_GULF|ปลาอินทรี": {
-      "yield_elasticity": -0.05,
+      "yield_elasticity": -0.0783,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 51
     },
     "UPPER_GULF|ปูม้า": {
-      "yield_elasticity": -0.0797,
+      "yield_elasticity": -0.083,
       "diesel_pct_per_thb": 0.002,
       "n_obs": 51
     }
