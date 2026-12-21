@@ -1,8 +1,8 @@
 {
   "meta": {
     "app_name": "FISHERY FORECAST & OCEAN PULSE THAI v4.2",
-    "date": "2026-12-20",
-    "updated_at": "20 Dec 2026 • 07:13 น.",
+    "date": "2026-12-21",
+    "updated_at": "21 Dec 2026 • 07:34 น.",
     "run_mode": "daily-pulse",
     "pipeline_version": "4.2-production",
     "live_diesel_thb": 38.64,
@@ -10,27 +10,27 @@
     "diesel_is_live": true,
     "latest_price_date": "2026-12-01",
     "data_lag_months": 0,
-    "data_lag_days": 19,
+    "data_lag_days": 20,
     "is_data_stale": false,
     "weather_is_live": true,
     "weather_live_stations": "5/5",
     "news_is_live": true
   },
   "sea_mood": {
-    "code": "calm_vibrant",
-    "label": "ทะเลเรียบคลื่นสงบ • ออกเรือคึกคัก",
-    "emoji": "⛵",
-    "summary": "คลื่นเฉลี่ย 0.31 เมตร (สูงสุด 0.82 เมตร) ทัศนวิสัยดีเยี่ยม เหมาะทั้งการออกเรือประมงชายฝั่งและการขนส่งสัตว์น้ำ",
-    "accent": "#06b6d4",
-    "avg_wave_m": 0.31,
-    "max_wave_m": 0.82
+    "code": "golden_harvest",
+    "label": "ลมปานกลาง • น้ำเดินดีสัตว์น้ำชุก",
+    "emoji": "🐟",
+    "summary": "คลื่นเฉลี่ย 0.48 เมตร (สูงสุด 1.02 เมตร) กระแสน้ำหมุนเวียนดี ส่งผลบวกต่อสัตว์น้ำหน้าดินและสัตว์น้ำชายฝั่ง",
+    "accent": "#10b981",
+    "avg_wave_m": 0.48,
+    "max_wave_m": 1.02
   },
   "marine_weather": [
     {
       "province": "สมุทรสาคร",
       "zone_en": "UPPER_GULF",
-      "wave_height_m": 0.14,
-      "wind_kmh": 13.6,
+      "wave_height_m": 0.48,
+      "wind_kmh": 14.4,
       "wave_is_live": true,
       "wind_is_live": true,
       "is_live": true
@@ -38,8 +38,8 @@
     {
       "province": "ตราด",
       "zone_en": "EASTERN_GULF",
-      "wave_height_m": 0.08,
-      "wind_kmh": 5.8,
+      "wave_height_m": 0.32,
+      "wind_kmh": 22.4,
       "wave_is_live": true,
       "wind_is_live": true,
       "is_live": true
@@ -47,8 +47,8 @@
     {
       "province": "สุราษฎร์ธานี",
       "zone_en": "CENTRAL_LOWER_GULF",
-      "wave_height_m": 0.14,
-      "wind_kmh": 5.9,
+      "wave_height_m": 0.16,
+      "wind_kmh": 9.5,
       "wave_is_live": true,
       "wind_is_live": true,
       "is_live": true
@@ -56,8 +56,8 @@
     {
       "province": "สงขลา",
       "zone_en": "CENTRAL_LOWER_GULF",
-      "wave_height_m": 0.82,
-      "wind_kmh": 16.8,
+      "wave_height_m": 1.02,
+      "wind_kmh": 22.1,
       "wave_is_live": true,
       "wind_is_live": true,
       "is_live": true
@@ -65,8 +65,8 @@
     {
       "province": "ภูเก็ต",
       "zone_en": "ANDAMAN",
-      "wave_height_m": 0.36,
-      "wind_kmh": 9.8,
+      "wave_height_m": 0.42,
+      "wind_kmh": 10.8,
       "wave_is_live": true,
       "wind_is_live": true,
       "is_live": true
@@ -409,15 +409,15 @@
     }
   ],
   "fish_dock_cafe": {
-    "topic": "UPDATE: ‘อธิบดีกรมประมง’ ส่ง จนท.เก็บตัวอย่างอาหารทะเลซ้ำ 4 ธ.ค.นี้ สร้างความมั่นใจความปลอดภัยทางอาหาร หลังมีผลวิจัยพบโลหะหนัก - ยืนยันการสุ่มตัวอย่างห้วงปี 2569 ผ่านเกณฑ์ทุกตัวอย่าง \n\nวันนี้ (3 ธ.ค. 69) ดร.ปิ่นสักก์ สุรัสวดี อธิบดีกรมประมง กล่าวถึงกรณีที่มีการเผยแพร่ผลการศึกษาวิจัย เกี่ยวกับการตรวจพบโลหะหนักประเภทแคดเมียมและตะกั่ว ในปลาทู และปลากุเรา บริเวณอ่าวแม่กลองเกินค่ามาตรฐาน ซึ่งสร้างความกังวลให้แก่ประชาชนเกี่ยวกับความปลอดภัยในการบริโภคสัตว์น้ำ โดยยืนยันว่า กรมประมงให้ความสำคัญกับประเด็นดังกล่าว และได้ดำเนินการติดตามเฝ้าระวังปริมาณโลหะหนักในสัตว์น้ำจากแหล่งประมงทะเลไทยอย่างต่อเนื่อง \n\nโดยในปี 2569 กรมประมงได้สุ่มเก็บตัวอย่างปลาทู ปลาลัง และปลาทูแขก จากเรือประมงพาณิชย์ ครอบคลุม 6 ท่าเทียบเรือหลัก ในพื้นที่จังหวัดชลบุรี สมุทรสาคร สมุทรสงคราม และเพชรบุรี ระหว่างเดือนมกราคม–กรกฎาคม 2569 รวมทั้งสิ้น 13 ตัวอย่าง โดยผลการตรวจวิเคราะห์พบว่า ทุกตัวอย่างมีปริมาณโลหะหนักทั้ง 3 ชนิด ต่ำกว่าเกณฑ์มาตรฐานที่กำหนด ดังนี้\n\n• แคดเมียม (Cd) ตรวจพบ 0.0010–0.0084 ไมโครกรัมต่อกรัม เกณฑ์มาตรฐานไม่เกิ",
-    "audio_script": "สวัสดีครับ ขอต้อนรับเข้าสู่ ระบบพยากรณ์ราคาสัตว์น้ำและชีพจรทะเลไทย เวอร์ชัน 4.2 ประจำวันที่ 2026-12-20 สถานะทะเลวันนี้ ทะเลเรียบคลื่นสงบ • ออกเรือคึกคัก คลื่นเฉลี่ย 0.31 เมตร (สูงสุด 0.82 เมตร) ทัศนวิสัยดีเยี่ยม เหมาะทั้งการออกเรือประมงชายฝั่งและการขนส่งสัตว์น้ำ ราคาน้ำมันดีเซลอ้างอิง 38.64 บาทต่อลิตร สรุปผลพยากรณ์เด่น ปูม้า ราคาล่าสุด 400.00 บ./กก. พยากรณ์เดือนหน้า 88.63 บ./กก. (-77.8%) ด้วยโมเดล SARIMAX (Exog) ข่าวเด่นวันนี้ UPDATE: ‘อธิบดีกรมประมง’ ส่ง จนท.เก็บตัวอย่างอาหารทะเลซ้ำ 4 ธ.ค.นี้ สร้างความมั่นใจความปลอดภัยทางอาหาร หลังมีผลวิจัยพบโลหะหนัก - ยืนยันการสุ่มตัวอย่างห้วงปี 2569 ผ่านเกณฑ์ทุกตัวอย่าง \n\nวันนี้ (3 ธ.ค. 69) ดร.ปิ่นสักก์ สุรัสวดี อธิบดีกรมประมง กล่าวถึงกรณีที่มีการเผยแพร่ผลการศึกษาวิจัย เกี่ยวกับการตรวจพบโลหะหนักประเภทแคดเมียมและตะกั่ว ในปลาทู และปลากุเรา บริเวณอ่าวแม่กลองเกินค่ามาตรฐาน ซึ่งสร้างความกังวลให้แก่ประชาชนเกี่ยวกับความปลอดภัยในการบริโภคสัตว์น้ำ โดยยืนยันว่า กรมประมงให้ความสำคัญกับประเด็นดังกล่าว และได้ดำเนินการติดตามเฝ้าระวังปริมาณโลหะหนักในสัตว์น้ำจากแหล่งประมงทะเลไทยอย่างต่อเนื่อง \n\nโดยในปี 2569 กรมประมงได้สุ่มเก็บตัวอย่างปลาทู ปลาลัง และปลาทูแขก จากเรือประมงพาณิชย์ ครอบคลุม 6 ท่าเทียบเรือหลัก ในพื้นที่จังหวัดชลบุรี สมุทรสาคร สมุทรสงคราม และเพชรบุรี ระหว่างเดือนมกราคม–กรกฎาคม 2569 รวมทั้งสิ้น 13 ตัวอย่าง โดยผลการตรวจวิเคราะห์พบว่า ทุกตัวอย่างมีปริมาณโลหะหนักทั้ง 3 ชนิด ต่ำกว่าเกณฑ์มาตรฐานที่กำหนด ดังนี้\n\n• แคดเมียม (Cd) ตรวจพบ 0.0010–0.0084 ไมโครกรัมต่อกรัม เกณฑ์มาตรฐานไม่เกิ และสัตว์น้ำเด่นประจำวันได้แก่ ปลาทูแม่กลอง (Indo-Pacific Mackerel) ขอให้ทุกท่านปลอดภัยครับ",
+    "topic": "4 ธ.ค.กรมประมง ตรวจแคดเมียม-ปรอท-ตะกั่ว ในสัตว์น้ำ ในพื้นที่ 4 จังหวัด",
+    "audio_script": "สวัสดีครับ ขอต้อนรับเข้าสู่ ระบบพยากรณ์ราคาสัตว์น้ำและชีพจรทะเลไทย เวอร์ชัน 4.2 ประจำวันที่ 2026-12-21 สถานะทะเลวันนี้ ลมปานกลาง • น้ำเดินดีสัตว์น้ำชุก คลื่นเฉลี่ย 0.48 เมตร (สูงสุด 1.02 เมตร) กระแสน้ำหมุนเวียนดี ส่งผลบวกต่อสัตว์น้ำหน้าดินและสัตว์น้ำชายฝั่ง ราคาน้ำมันดีเซลอ้างอิง 38.64 บาทต่อลิตร สรุปผลพยากรณ์เด่น ปูม้า ราคาล่าสุด 400.00 บ./กก. พยากรณ์เดือนหน้า 88.63 บ./กก. (-77.8%) ด้วยโมเดล SARIMAX (Exog) ข่าวเด่นวันนี้ 4 ธ.ค.กรมประมง ตรวจแคดเมียม-ปรอท-ตะกั่ว ในสัตว์น้ำ ในพื้นที่ 4 จังหวัด และสัตว์น้ำเด่นประจำวันได้แก่ ปลาทูแม่กลอง (Indo-Pacific Mackerel) ขอให้ทุกท่านปลอดภัยครับ",
     "messages": [
       {
         "speaker": "ไต๋เข้ม",
         "role": "กัปตันเรืออวนลาก 30 ปี",
         "avatar": "🧔🏽‍♂️",
         "side": "left",
-        "text": "เช้านี้จิบกาแฟดูเรดาร์แล้ว สภาพทะเล 'ทะเลเรียบคลื่นสงบ • ออกเรือคึกคัก' ส่วนข่าว 'UPDATE: ‘อธิบดีกรมประมง’ ส่ง จนท.เก็บตัวอย่างอาหารทะเลซ้ำ 4 ธ.ค.นี้ สร้างความมั่นใจความปลอดภัยทางอาหาร หลังมีผลวิจัยพบโลหะหนัก - ยืนยันการสุ่มตัวอย่างห้วงปี 2569 ผ่านเกณฑ์ทุกตัวอย่าง \n\nวันนี้ (3 ธ.ค. 69) ดร.ปิ่นสักก์ สุรัสวดี อธิบดีกรมประมง กล่าวถึงกรณีที่มีการเผยแพร่ผลการศึกษาวิจัย เกี่ยวกับการตรวจพบโลหะหนักประเภทแคดเมียมและตะกั่ว ในปลาทู และปลากุเรา บริเวณอ่าวแม่กลองเกินค่ามาตรฐาน ซึ่งสร้างความกังวลให้แก่ประชาชนเกี่ยวกับความปลอดภัยในการบริโภคสัตว์น้ำ โดยยืนยันว่า กรมประมงให้ความสำคัญกับประเด็นดังกล่าว และได้ดำเนินการติดตามเฝ้าระวังปริมาณโลหะหนักในสัตว์น้ำจากแหล่งประมงทะเลไทยอย่างต่อเนื่อง \n\nโดยในปี 2569 กรมประมงได้สุ่มเก็บตัวอย่างปลาทู ปลาลัง และปลาทูแขก จากเรือประมงพาณิชย์ ครอบคลุม 6 ท่าเทียบเรือหลัก ในพื้นที่จังหวัดชลบุรี สมุทรสาคร สมุทรสงคราม และเพชรบุรี ระหว่างเดือนมกราคม–กรกฎาคม 2569 รวมทั้งสิ้น 13 ตัวอย่าง โดยผลการตรวจวิเคราะห์พบว่า ทุกตัวอย่างมีปริมาณโลหะหนักทั้ง 3 ชนิด ต่ำกว่าเกณฑ์มาตรฐานที่กำหนด ดังนี้\n\n• แคดเมียม (Cd) ตรวจพบ 0.0010–0.0084 ไมโครกรัมต่อกรัม เกณฑ์มาตรฐานไม่เกิ' นี่วงการเรือคุยกันให้แซ่ดเลย!"
+        "text": "เช้านี้จิบกาแฟดูเรดาร์แล้ว สภาพทะเล 'ลมปานกลาง • น้ำเดินดีสัตว์น้ำชุก' ส่วนข่าว '4 ธ.ค.กรมประมง ตรวจแคดเมียม-ปรอท-ตะกั่ว ในสัตว์น้ำ ในพื้นที่ 4 จังหวัด' นี่วงการเรือคุยกันให้แซ่ดเลย!"
       },
       {
         "speaker": "ดร.น้ำ",
@@ -436,15 +436,15 @@
     ]
   },
   "daily_quiz": {
-    "question": "จากข้อมูลสัตว์น้ำเศรษฐกิจ 'ปลาทูแม่กลอง (Indo-Pacific Mackerel)' (Rastrelliger brachysoma) มีความลับทางธรรมชาติข้อใดที่ถูกต้อง?",
+    "question": "ในระบบพยากรณ์เวอร์ชัน 4.2 ตัวแปรภายนอก (Exogenous Variables) ใดถูกนำมาใช้ร่วมทายราคาสัตว์น้ำในโมเดล SARIMAX และ Random Forest?",
     "options": [
-      "ปลาทูที่อ้วนมันที่สุดคือช่วงปลายปีหลังมรสุม เพราะแพลงก์ตอนในอ่าวไทยตอนบนอุดมสม...",
-      "อาศัยอยู่ได้เฉพาะในน้ำจืดบนภูเขาสูงเท่านั้น",
-      "สามารถบินเหนือผิวน้ำได้ไกลกว่า 5 กิโลเมตร",
-      "จำศีลใต้ทรายนานติดต่อกัน 10 ปีโดยไม่กินอาหาร"
+      "ปริมาณสัตว์น้ำขึ้นท่า, ราคาน้ำมันดีเซล และช่วงฤดูปิดอ่าว",
+      "ราคาทองคำแท่งในตลาดโลกเพียงอย่างเดียว",
+      "อุณหภูมิห้องเย็นในทวีปยุโรป",
+      "จำนวนเรือสำราญในทะเลเมดิเตอร์เรเนียน"
     ],
     "correct_index": 0,
-    "explanation": "ปลาทูที่อ้วนมันที่สุดคือช่วงปลายปีหลังมรสุม เพราะแพลงก์ตอนในอ่าวไทยตอนบนอุดมสมบูรณ์จนทำให้ลำตัวสั้นป้อม คอหักเป็นเอกลักษณ์",
+    "explanation": "ระบบใช้ปริมาณจับ (yield_tons), ต้นทุนน้ำมันดีเซล (diesel_price_thb) และช่วงฤดูปิดอ่าว (is_closed_season) เป็นตัวแปรภายนอกพร้อมคุมกรอบ Z-score เพื่อความเสถียร",
     "xp_reward": 20
   },
   "radar_pins": [
@@ -457,8 +457,8 @@
       "lon": 100.27,
       "x": 212,
       "y": 258,
-      "wave_height_m": 0.14,
-      "wind_kmh": 13.6,
+      "wave_height_m": 0.48,
+      "wind_kmh": 14.4,
       "is_closed_now": false,
       "alert_level": "warning",
       "news_count": 3,
@@ -473,8 +473,8 @@
       "lon": 100.0,
       "x": 198,
       "y": 270,
-      "wave_height_m": 0.14,
-      "wind_kmh": 13.6,
+      "wave_height_m": 0.48,
+      "wind_kmh": 14.4,
       "is_closed_now": false,
       "alert_level": "hot",
       "news_count": 1,
@@ -489,12 +489,12 @@
       "lon": 99.94,
       "x": 192,
       "y": 302,
-      "wave_height_m": 0.14,
-      "wind_kmh": 13.6,
+      "wave_height_m": 0.48,
+      "wind_kmh": 14.4,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือบ้านแหลม-ชะอำ คลื่นสูง 0.14 ม. ลม 13.6 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือบ้านแหลม-ชะอำ คลื่นสูง 0.48 ม. ลม 14.4 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ประจวบคีรีขันธ์",
@@ -505,12 +505,12 @@
       "lon": 99.79,
       "x": 182,
       "y": 368,
-      "wave_height_m": 0.82,
-      "wind_kmh": 16.8,
+      "wave_height_m": 1.02,
+      "wind_kmh": 22.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือคลองวาฬ-ปราณบุรี คลื่นสูง 0.82 ม. ลม 16.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือคลองวาฬ-ปราณบุรี คลื่นสูง 1.02 ม. ลม 22.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ชลบุรี",
@@ -521,12 +521,12 @@
       "lon": 100.98,
       "x": 248,
       "y": 278,
-      "wave_height_m": 0.08,
-      "wind_kmh": 5.8,
+      "wave_height_m": 0.32,
+      "wind_kmh": 22.4,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "สะพานปลาอ่างศิลา-แสมสาร คลื่นสูง 0.08 ม. ลม 5.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "สะพานปลาอ่างศิลา-แสมสาร คลื่นสูง 0.32 ม. ลม 22.4 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ระยอง",
@@ -537,12 +537,12 @@
       "lon": 101.28,
       "x": 272,
       "y": 302,
-      "wave_height_m": 0.08,
-      "wind_kmh": 5.8,
+      "wave_height_m": 0.32,
+      "wind_kmh": 22.4,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือบ้านเพ-ปากน้ำประแส คลื่นสูง 0.08 ม. ลม 5.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือบ้านเพ-ปากน้ำประแส คลื่นสูง 0.32 ม. ลม 22.4 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "จันทบุรี",
@@ -553,12 +553,12 @@
       "lon": 102.1,
       "x": 305,
       "y": 312,
-      "wave_height_m": 0.08,
-      "wind_kmh": 5.8,
+      "wave_height_m": 0.32,
+      "wind_kmh": 22.4,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือปากน้ำแหลมสิงห์ คลื่นสูง 0.08 ม. ลม 5.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือปากน้ำแหลมสิงห์ คลื่นสูง 0.32 ม. ลม 22.4 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ตราด",
@@ -569,12 +569,12 @@
       "lon": 102.51,
       "x": 334,
       "y": 334,
-      "wave_height_m": 0.08,
-      "wind_kmh": 5.8,
+      "wave_height_m": 0.32,
+      "wind_kmh": 22.4,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือคลองใหญ่ คลื่นสูง 0.08 ม. ลม 5.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือคลองใหญ่ คลื่นสูง 0.32 ม. ลม 22.4 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ชุมพร",
@@ -585,12 +585,12 @@
       "lon": 99.18,
       "x": 172,
       "y": 442,
-      "wave_height_m": 0.82,
-      "wind_kmh": 16.8,
+      "wave_height_m": 1.02,
+      "wind_kmh": 22.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือปากน้ำชุมพร คลื่นสูง 0.82 ม. ลม 16.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือปากน้ำชุมพร คลื่นสูง 1.02 ม. ลม 22.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "สุราษฎร์ธานี",
@@ -601,12 +601,12 @@
       "lon": 99.33,
       "x": 185,
       "y": 505,
-      "wave_height_m": 0.14,
-      "wind_kmh": 5.9,
+      "wave_height_m": 0.16,
+      "wind_kmh": 9.5,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือดอนสัก-อ่าวบ้านดอน คลื่นสูง 0.14 ม. ลม 5.9 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือดอนสัก-อ่าวบ้านดอน คลื่นสูง 0.16 ม. ลม 9.5 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "นครศรีธรรมราช",
@@ -617,12 +617,12 @@
       "lon": 99.96,
       "x": 214,
       "y": 545,
-      "wave_height_m": 0.82,
-      "wind_kmh": 16.8,
+      "wave_height_m": 1.02,
+      "wind_kmh": 22.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือปากพนัง-ขนอม คลื่นสูง 0.82 ม. ลม 16.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือปากพนัง-ขนอม คลื่นสูง 1.02 ม. ลม 22.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "สงขลา",
@@ -633,12 +633,12 @@
       "lon": 100.59,
       "x": 242,
       "y": 612,
-      "wave_height_m": 0.82,
-      "wind_kmh": 16.8,
+      "wave_height_m": 1.02,
+      "wind_kmh": 22.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเทียบเรือประมงสงขลา คลื่นสูง 0.82 ม. ลม 16.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเทียบเรือประมงสงขลา คลื่นสูง 1.02 ม. ลม 22.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ปัตตานี",
@@ -649,12 +649,12 @@
       "lon": 101.25,
       "x": 275,
       "y": 635,
-      "wave_height_m": 0.82,
-      "wind_kmh": 16.8,
+      "wave_height_m": 1.02,
+      "wind_kmh": 22.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "สะพานปลาปัตตานี คลื่นสูง 0.82 ม. ลม 16.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "สะพานปลาปัตตานี คลื่นสูง 1.02 ม. ลม 22.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ระนอง",
@@ -665,12 +665,12 @@
       "lon": 98.63,
       "x": 146,
       "y": 465,
-      "wave_height_m": 0.36,
-      "wind_kmh": 9.8,
+      "wave_height_m": 0.42,
+      "wind_kmh": 10.8,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเทียบเรือประมงระนอง คลื่นสูง 0.36 ม. ลม 9.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเทียบเรือประมงระนอง คลื่นสูง 0.42 ม. ลม 10.8 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "พังงา",
@@ -681,12 +681,12 @@
       "lon": 98.52,
       "x": 135,
       "y": 525,
-      "wave_height_m": 0.36,
-      "wind_kmh": 9.8,
+      "wave_height_m": 0.42,
+      "wind_kmh": 10.8,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือคุระบุรี-ทับละมุ คลื่นสูง 0.36 ม. ลม 9.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือคุระบุรี-ทับละมุ คลื่นสูง 0.42 ม. ลม 10.8 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ภูเก็ต",
@@ -697,12 +697,12 @@
       "lon": 98.39,
       "x": 132,
       "y": 558,
-      "wave_height_m": 0.36,
-      "wind_kmh": 9.8,
+      "wave_height_m": 0.42,
+      "wind_kmh": 10.8,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเทียบเรือประมงภูเก็ต คลื่นสูง 0.36 ม. ลม 9.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเทียบเรือประมงภูเก็ต คลื่นสูง 0.42 ม. ลม 10.8 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "กระบี่",
@@ -713,12 +713,12 @@
       "lon": 98.9,
       "x": 156,
       "y": 556,
-      "wave_height_m": 0.36,
-      "wind_kmh": 9.8,
+      "wave_height_m": 0.42,
+      "wind_kmh": 10.8,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือคลองจิหลาด-ลันตา คลื่นสูง 0.36 ม. ลม 9.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือคลองจิหลาด-ลันตา คลื่นสูง 0.42 ม. ลม 10.8 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ตรัง",
@@ -729,12 +729,12 @@
       "lon": 99.61,
       "x": 175,
       "y": 592,
-      "wave_height_m": 0.36,
-      "wind_kmh": 9.8,
+      "wave_height_m": 0.42,
+      "wind_kmh": 10.8,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือกันตัง คลื่นสูง 0.36 ม. ลม 9.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือกันตัง คลื่นสูง 0.42 ม. ลม 10.8 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "สตูล",
@@ -745,30 +745,17 @@
       "lon": 100.06,
       "x": 198,
       "y": 630,
-      "wave_height_m": 0.36,
-      "wind_kmh": 9.8,
+      "wave_height_m": 0.42,
+      "wind_kmh": 10.8,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือตำมะลัง-ปากบารา คลื่นสูง 0.36 ม. ลม 9.8 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือตำมะลัง-ปากบารา คลื่นสูง 0.42 ม. ลม 10.8 กม./ชม. เรือประมงทำการปกติ"
     }
   ],
   "news_feed": [
     {
       "id": "news-1",
-      "title": "UPDATE: ‘อธิบดีกรมประมง’ ส่ง จนท.เก็บตัวอย่างอาหารทะเลซ้ำ 4 ธ.ค.นี้ สร้างความมั่นใจความปลอดภัยทางอาหาร หลังมีผลวิจัยพบโลหะหนัก - ยืนยันการสุ่มตัวอย่างห้วงปี 2569 ผ่านเกณฑ์ทุกตัวอย่าง \n\nวันนี้ (3 ธ.ค. 69) ดร.ปิ่นสักก์ สุรัสวดี อธิบดีกรมประมง กล่าวถึงกรณีที่มีการเผยแพร่ผลการศึกษาวิจัย เกี่ยวกับการตรวจพบโลหะหนักประเภทแคดเมียมและตะกั่ว ในปลาทู และปลากุเรา บริเวณอ่าวแม่กลองเกินค่ามาตรฐาน ซึ่งสร้างความกังวลให้แก่ประชาชนเกี่ยวกับความปลอดภัยในการบริโภคสัตว์น้ำ โดยยืนยันว่า กรมประมงให้ความสำคัญกับประเด็นดังกล่าว และได้ดำเนินการติดตามเฝ้าระวังปริมาณโลหะหนักในสัตว์น้ำจากแหล่งประมงทะเลไทยอย่างต่อเนื่อง \n\nโดยในปี 2569 กรมประมงได้สุ่มเก็บตัวอย่างปลาทู ปลาลัง และปลาทูแขก จากเรือประมงพาณิชย์ ครอบคลุม 6 ท่าเทียบเรือหลัก ในพื้นที่จังหวัดชลบุรี สมุทรสาคร สมุทรสงคราม และเพชรบุรี ระหว่างเดือนมกราคม–กรกฎาคม 2569 รวมทั้งสิ้น 13 ตัวอย่าง โดยผลการตรวจวิเคราะห์พบว่า ทุกตัวอย่างมีปริมาณโลหะหนักทั้ง 3 ชนิด ต่ำกว่าเกณฑ์มาตรฐานที่กำหนด ดังนี้\n\n• แคดเมียม (Cd) ตรวจพบ 0.0010–0.0084 ไมโครกรัมต่อกรัม เกณฑ์มาตรฐานไม่เกิ",
-      "source": "Facebook",
-      "url": "https://news.google.com/rss/articles/CBMipwdBVV95cUxQbmhKbGowNzV0cUZLRkxtYWNtYXI2SzR4ZzlvOGJDZnQ2c1ZYUl92THBhQ1Rkb2NtbEJ4eEpPcHlOYS1lOGJUeTdwVnVuampQT3NZZ21lVV80bXgxZHRKWDdoeTV5aURBSmJpdFdWR2Z1TkI3cllyOGFBWFhka0toLWNpb2J1ZFJmanZ5Q1FHZ25jUlhaM0JPVEdLT1dLN1hpdUQxNldORjJiY1hpOU0tVXJ5THRvWUt2MHZzM2xPRERKaER1aGluZFpCenczWkJlb0Z5aEhaVWl4NnU5YVlwZmJDeHFSbTVMRDRoNENmbnk5aWoxdHo1RTBsaHBxbUl1YjMtSGFOb1BfQ0h6eGJGdlc5SllVQmxoNXctN2dfX0xWQ1MxUHNMQ1B3OXhTQjVQSHQ5VEd0VElKa2xHMXIzWi02OENXXzJuMGRtY0NDN1prb0JYeVBJMUZ3c3ZWTFVldUIyTjU0VmJqQ3g3c1NmUVVNUGdVenB0N1lNNnYxNzZyMjBYY3lfTGpNVkc5Uk93RDRUT2NodGVOY2ZWQWFERTk0RE9yQ1FPaUpIS1NKZTdxZXM0cWVqTHR0NGVydkE5ejc4UHl6Qm9aN1pWNTNNV3RuOFBkYl9DdGEwODFQUG53UXJDWDAtS0VIZG55ODJOck9EQUlKMVo5MzFpc1F3R01fQUQ3eG5tdW16Tm1QMHREUTlzNi1tRGZ5SHZOVC1ZQXVqWFVzQkxxMVA4RUctUFZsaXc1X0RJSzJNMXB4NFhjZFItQXpLSnc0M2E3OGxucGlJcEM2X09LeFo5OXM4SFo1WmM5UVRJT0F2aXV4eUxyU0w1TE5rSDFlN0RPX090NXpyLVZsSk1CSXNMQjcweVRMTDVsR1NFQXFJc0xvdHJqYTNpcVNWODA2S21zU2g3MFlMRzh2SXBlRWN1MGNOeXM2WlVKeEp5cVl3RXlFMjBHZ09BeUZPMlJFLWJJTUh2elVJNjdET1BPUlhnV2Y2QkY5QjU1dnJfak9oRGFkVDFVZ1duWDFyLTJTMjhtU0oxcmJ0b2V5TnprTTFncGZUMG1uVTFBVktOdUJGelhjMU1SN3FBYWgzTWdtclVBdTZTRHhsNHU5d1I5cVEwSHVkLVVlNkZzd2x0a09BSktRY3k0TDRxMFBoakl5dG9Cc1c2T3Nudm1YZ3VtQ1VibnpsVHJFMGFEU1FLTE1ZaV9aZjZVeUN3UEo4U1FUVkkxX0NubzZ6ckd1VQ?oc=5",
-      "published": "Thu, 03 Dec 2026 08:00:00 GMT",
-      "province": "สมุทรสาคร",
-      "region": "อ่าวไทยตอนบน",
-      "zone_en": "UPPER_GULF",
-      "category": "เตือนภัย & สภาพอากาศ",
-      "urgency": "high",
-      "is_live": true
-    },
-    {
-      "id": "news-2",
       "title": "4 ธ.ค.กรมประมง ตรวจแคดเมียม-ปรอท-ตะกั่ว ในสัตว์น้ำ ในพื้นที่ 4 จังหวัด",
       "source": "Thai PBS",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBwQkFrZ1Qyem5ja3M3WjZxVXNDTUZSNXpLNDl0WnMwRGZzckRCTFhPUnJDMm45Ql9Eb3hQeTl1VFNsclMyVndjLVhDT3B2WHROV1EwVl8ycDA?oc=5",
@@ -776,6 +763,19 @@
       "province": "ภาพรวมประเทศ",
       "region": "ภาพรวมทั้งประเทศ",
       "zone_en": "ALL",
+      "category": "เตือนภัย & สภาพอากาศ",
+      "urgency": "high",
+      "is_live": true
+    },
+    {
+      "id": "news-2",
+      "title": "UPDATE: ‘อธิบดีกรมประมง’ ส่ง จนท.เก็บตัวอย่างอาหารทะเลซ้ำ 4 ธ.ค.นี้ สร้างความมั่นใจความปลอดภัยทางอาหาร หลังมีผลวิจัยพบโลหะหนัก - ยืนยันการสุ่มตัวอย่างห้วงปี 2569 ผ่านเกณฑ์ทุกตัวอย่าง \n\nวันนี้ (3 ธ.ค. 69) ดร.ปิ่นสักก์ สุรัสวดี อธิบดีกรมประมง กล่าวถึงกรณีที่มีการเผยแพร่ผลการศึกษาวิจัย เกี่ยวกับการตรวจพบโลหะหนักประเภทแคดเมียมและตะกั่ว ในปลาทู และปลากุเรา บริเวณอ่าวแม่กลองเกินค่ามาตรฐาน ซึ่งสร้างความกังวลให้แก่ประชาชนเกี่ยวกับความปลอดภัยในการบริโภคสัตว์น้ำ โดยยืนยันว่า กรมประมงให้ความสำคัญกับประเด็นดังกล่าว และได้ดำเนินการติดตามเฝ้าระวังปริมาณโลหะหนักในสัตว์น้ำจากแหล่งประมงทะเลไทยอย่างต่อเนื่อง \n\nโดยในปี 2569 กรมประมงได้สุ่มเก็บตัวอย่างปลาทู ปลาลัง และปลาทูแขก จากเรือประมงพาณิชย์ ครอบคลุม 6 ท่าเทียบเรือหลัก ในพื้นที่จังหวัดชลบุรี สมุทรสาคร สมุทรสงคราม และเพชรบุรี ระหว่างเดือนมกราคม–กรกฎาคม 2569 รวมทั้งสิ้น 13 ตัวอย่าง โดยผลการตรวจวิเคราะห์พบว่า ทุกตัวอย่างมีปริมาณโลหะหนักทั้ง 3 ชนิด ต่ำกว่าเกณฑ์มาตรฐานที่กำหนด ดังนี้\n\n• แคดเมียม (Cd) ตรวจพบ 0.0010–0.0084 ไมโครกรัมต่อกรัม เกณฑ์มาตรฐานไม่เกิ",
+      "source": "Facebook",
+      "url": "https://news.google.com/rss/articles/CBMipwdBVV95cUxQbmhKbGowNzV0cUZLRkxtYWNtYXI2SzR4ZzlvOGJDZnQ2c1ZYUl92THBhQ1Rkb2NtbEJ4eEpPcHlOYS1lOGJUeTdwVnVuampQT3NZZ21lVV80bXgxZHRKWDdoeTV5aURBSmJpdFdWR2Z1TkI3cllyOGFBWFhka0toLWNpb2J1ZFJmanZ5Q1FHZ25jUlhaM0JPVEdLT1dLN1hpdUQxNldORjJiY1hpOU0tVXJ5THRvWUt2MHZzM2xPRERKaER1aGluZFpCenczWkJlb0Z5aEhaVWl4NnU5YVlwZmJDeHFSbTVMRDRoNENmbnk5aWoxdHo1RTBsaHBxbUl1YjMtSGFOb1BfQ0h6eGJGdlc5SllVQmxoNXctN2dfX0xWQ1MxUHNMQ1B3OXhTQjVQSHQ5VEd0VElKa2xHMXIzWi02OENXXzJuMGRtY0NDN1prb0JYeVBJMUZ3c3ZWTFVldUIyTjU0VmJqQ3g3c1NmUVVNUGdVenB0N1lNNnYxNzZyMjBYY3lfTGpNVkc5Uk93RDRUT2NodGVOY2ZWQWFERTk0RE9yQ1FPaUpIS1NKZTdxZXM0cWVqTHR0NGVydkE5ejc4UHl6Qm9aN1pWNTNNV3RuOFBkYl9DdGEwODFQUG53UXJDWDAtS0VIZG55ODJOck9EQUlKMVo5MzFpc1F3R01fQUQ3eG5tdW16Tm1QMHREUTlzNi1tRGZ5SHZOVC1ZQXVqWFVzQkxxMVA4RUctUFZsaXc1X0RJSzJNMXB4NFhjZFItQXpLSnc0M2E3OGxucGlJcEM2X09LeFo5OXM4SFo1WmM5UVRJT0F2aXV4eUxyU0w1TE5rSDFlN0RPX090NXpyLVZsSk1CSXNMQjcweVRMTDVsR1NFQXFJc0xvdHJqYTNpcVNWODA2S21zU2g3MFlMRzh2SXBlRWN1MGNOeXM2WlVKeEp5cVl3RXlFMjBHZ09BeUZPMlJFLWJJTUh2elVJNjdET1BPUlhnV2Y2QkY5QjU1dnJfak9oRGFkVDFVZ1duWDFyLTJTMjhtU0oxcmJ0b2V5TnprTTFncGZUMG1uVTFBVktOdUJGelhjMU1SN3FBYWgzTWdtclVBdTZTRHhsNHU5d1I5cVEwSHVkLVVlNkZzd2x0a09BSktRY3k0TDRxMFBoakl5dG9Cc1c2T3Nudm1YZ3VtQ1VibnpsVHJFMGFEU1FLTE1ZaV9aZjZVeUN3UEo4U1FUVkkxX0NubzZ6ckd1VQ?oc=5",
+      "published": "Thu, 03 Dec 2026 08:00:00 GMT",
+      "province": "สมุทรสาคร",
+      "region": "อ่าวไทยตอนบน",
+      "zone_en": "UPPER_GULF",
       "category": "เตือนภัย & สภาพอากาศ",
       "urgency": "high",
       "is_live": true
@@ -808,10 +808,10 @@
     },
     {
       "id": "news-5",
-      "title": "รัฐบาลเร่งสร้างความเชื่อมั่นอาหารทะเลไทย ปูพรมเก็บตัวอย่างสัตว์น้ำซ้ำ พร้อมเดินหน้าตรวจโลหะหนัก 4,000 ตัวอย่างต่อปี | สวพ.FM91",
-      "source": "LINE TODAY",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBEMHlsN2l0VU1aVllKZG14eGF6Q2lJM0NPTWlVV0hSTDRiYmZTTUFqNGx5UVZ6dGxpN0ZRb0NEelMteGk5dWhMVF9ZeXo2MDNtNWFpRy1n?oc=5",
-      "published": "Sat, 05 Dec 2026 08:00:00 GMT",
+      "title": "รัฐบาลเร่งสร้างความเชื่อมั่นอาหารทะเลไทย ปูพรมเก็บตัวอย่างสัตว์น้ำซ้ำ พร้อมเดินหน้าตรวจโลหะหนัก 4,000 ตัวอย่างต่อปี",
+      "source": "สวพ.FM91",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1tWWRSZ0Z1bmRoZVhkdW5YWjZnVHd1R2pzUUdsR2xCVjlSdjMyT2U3anN4Ukx2M2hXdnhMMERaV0Vhd0VJSmhPVFc2M3hzREpoZDBr?oc=5",
+      "published": "Mon, 07 Dec 2026 05:33:47 GMT",
       "province": "ภาพรวมประเทศ",
       "region": "ภาพรวมทั้งประเทศ",
       "zone_en": "ALL",
@@ -860,14 +860,14 @@
     },
     {
       "id": "news-9",
-      "title": "กรมประมงยันผลตรวจ ปลาทู-ปลาลัง โลหะหนักไม่เกินมาตรฐาน เดินหน้าสุ่มตรวจสัตว์น้ำ 12 กลุ่ม สร้างความมั่นใจผู้บริโภค - เทคโนโลยีชาวบ้าน",
-      "source": "ข่าวสด",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9xNEhmUXJLYUlPYkhyNlBnVDhRZmNrVEFJbEFhQk5BVDRKdnBka2kzTGtJUzdRWGlXR1l5ZUFkbzltS1Z4SzlHcEFnd3BtNHppUmVYZTctT2N2ZzJfZExKQy1oSGpaMlJTVjU2TDY5UldfbW1xd21zVW1n?oc=5",
-      "published": "Fri, 04 Dec 2026 02:47:01 GMT",
+      "title": "หมูเนื้อแดงล้วน 120 บาท/กิโลกรัม อกไก่ 80 บาท/กิโลกรัม ปลาดุก 60 บาท/กิโลกรัม",
+      "source": "bangkokbiznews",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1ET3J3a01nUVpxYkpyWUw0V3JWZkY5SzVENXd3SkxTZnowc3loLTkyejctRldmcFA5TkZDbVhUNjhkMVJkOEV5clFYbjMzYXh6ZjVwVlhEX21OZjlW?oc=5",
+      "published": "Fri, 04 Dec 2026 09:01:00 GMT",
       "province": "ภาพรวมประเทศ",
       "region": "ภาพรวมทั้งประเทศ",
       "zone_en": "ALL",
-      "category": "นโยบาย & อนุรักษ์",
+      "category": "ความเคลื่อนไหวชาวเล",
       "urgency": "normal",
       "is_live": true
     },
@@ -886,19 +886,6 @@
     },
     {
       "id": "news-11",
-      "title": "หมูเนื้อแดงล้วน 120 บาท/กิโลกรัม อกไก่ 80 บาท/กิโลกรัม ปลาดุก 60 บาท/กิโลกรัม",
-      "source": "bangkokbiznews",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1ET3J3a01nUVpxYkpyWUw0V3JWZkY5SzVENXd3SkxTZnowc3loLTkyejctRldmcFA5TkZDbVhUNjhkMVJkOEV5clFYbjMzYXh6ZjVwVlhEX21OZjlW?oc=5",
-      "published": "Fri, 04 Dec 2026 09:01:00 GMT",
-      "province": "ภาพรวมประเทศ",
-      "region": "ภาพรวมทั้งประเทศ",
-      "zone_en": "ALL",
-      "category": "ความเคลื่อนไหวชาวเล",
-      "urgency": "normal",
-      "is_live": true
-    },
-    {
-      "id": "news-12",
       "title": "กาย สวิตต์ #มีเรื่องต้องคุย เจาะลึกปม ทำไมปลาทูแพงแต่ชาวประมงยังขายได้ราคาเดิม หรือวันนี้ประมงไทยอยู่ใน “ยุคสาละวันเตี้ยลง” กับ รศ.ดร. อัทธ์ พิศาลวานิช อาจารย์ประจำคณะเศรษฐศาสตร์ มหาวิทยาลัยรังสิต และคุณมงคล มงคลตรีลักษณ์นายกสมาคมการประมงสมุทรสาคร ชมคลิปเต็มได้ทางลิงก์ใต้คอมเมนต์  \n.\n📍Facebook : Ch7HD News / Ch7HD \n📍Youtube : Ch7HD News\n📍TikTok : Ch7HD News\n.\n#Ch7HDNews #ข่าวออนไลน์7HD #Ch7HD #กายสวิตต์ #ปลาทู #ประมงไทย #สินค้านำเข้า",
       "source": "Facebook",
       "url": "https://news.google.com/rss/articles/CBMi8AdBVV95cUxQVnFTTXYydEF3UWhzTjQ5RnRtYk1sdUNTSndIODRJeDBBRnlod3pTWlpHWFJOZEZxQTdYb0lHYTNqd2xCSTlTdXZOLXk0SGFxOHczWG9peDJ4SGU4eWJ4NnFBSTZxcTdnaXZTckJWdFpTMFNtMUtnaVZkMnZnc3AwMEFPSThlUFRRMGRydHNmLVlKMXZtdWdOZ3dBQmtJby1wLUNoWWpsQVVRN2JmU1AzNWcxaGlzdXllQkdhMnd3Y0FNblMwT0dpbm5OUDQ3MUpRX0hCY3ctNV9PRmFzWXFwcWRtZnBFRzhzMXZtOW9RZW04cVNYSDFneHJGbWxDUUJITzF2U1lKNmp2c2ZucXZKUVVJZlByZ2h0U2RrQTkzcldZOEs5OFBJd3FrTFRpc2c5dzdFdkFzNElvNFFmazN1WGZvTW1tcUFNNTE1azh5M252UGVlMU5nSWxkRDlRN2VzZkpVZEJZaWQyem1kUzhTV0JqMFNkNzBDQzBHNlY2b3lEbFQtWkxLY1g4V2ZhaGJlU0pJNlRnMm5PRU9UX2FGQUFoajRVM0VzaGZsOGlvX19PcGt5bmNYVGJEVEtxenVvWGs4Ui1QXzV2RnNTdHRJdU9VR21FNzNlNXVZSWFfZ1JpWlBpMHFHWjg0NzI3N3JfMnd2VlFvM1dfMlFmdm5Lb2l6TGJGeG5NWG1ubWZnallWTERFZGJROUUtT2g3RzBSeE1BVUFxbWsyWHBlbTlidFFkUmhTNl9uQ1hiZU5qS081VEtZUjFYN0RUaEJxUW5SMktBOTdiQjUzb0ZFSndfeXR3dWtrd2hoYXY2ZnVHX1ZEaXk2ZjFTSWpCaDUwa0FaRUFsT0IzaXhGenRuY3ZSS3ZpYzMyMFNaTnFXcHFBcW1NMmtYMVBZc1Q0OS1NbVdueWt6Nk8xZWFhU0U0VUE0dDd1WmhNX2s2RzhpLUIxN1poc2lpUHFMck8wbjBELUp4MHA4NDBFU09WeE5lTUxLSmN4WGtmSFZfSVNGaHJOZUw1cXdxYzJWSXhEanFSc0ctekw4R25XQk5vS2trSlowcVlIaVNyYU16SlN4S2h4RmtWOTFXUk1OalQwYjE5dnk5Z0d4aC1PMnh3dnBwUlEyd3JNWFQ2anFoU1dnb3RxODIxN2dWWktPdHBiMXFGdFpxamhKMHNmTk1wajhDVHRPNHh6TDhKMkNXcml5WGZ0alpxMEc3dWUtMUJLY0ZRdVNFMUwxS0RrNkVTZVJYR1RubEVsUnFmRW41UElhV05xblhfUE80U0ZjbS1wbTdZUzVUYXlQdV9wRS1zbXEyaDc4V1hXOEZyeGpNV0VtU0k0Y1k?oc=5",
@@ -906,6 +893,19 @@
       "province": "สมุทรสาคร",
       "region": "อ่าวไทยตอนบน",
       "zone_en": "UPPER_GULF",
+      "category": "ตลาด & ราคาสัตว์น้ำ",
+      "urgency": "normal",
+      "is_live": true
+    },
+    {
+      "id": "news-12",
+      "title": "โลกธุรกิจ - ชงแผนยุติ‘ศึกปลากะพง-กุ้ง’ แนะไทย-มาเลเซียชะลอแบนสัตว์น้ำ",
+      "source": "แนวหน้า",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA3YlhZY0ozMG9RS0lELUNFRWFpTVM4M3RkSXdkMERZc0UzbWp0V1RtTTRGNkQtV3pnMFNJTERzaXNSdXJySEZKUVRIWm5tVkk?oc=5",
+      "published": "Tue, 09 Jun 2026 07:00:00 GMT",
+      "province": "ภาพรวมประเทศ",
+      "region": "ภาพรวมทั้งประเทศ",
+      "zone_en": "ALL",
       "category": "ตลาด & ราคาสัตว์น้ำ",
       "urgency": "normal",
       "is_live": true
