@@ -384,29 +384,43 @@ def normalize_google_sheet_url(url):
 def ingest_external_monthly_data(df_hist, live_diesel_price):
     incoming_frames = []
     sheet_url = os.environ.get("GOOGLE_SHEETS_CSV_URL", "").strip()
+    required_cols = {"date", "zone_en", "species_th", "price_thb_kg"}
+
+    def _prep_incoming_df(df_in, default_source):
+        df_in = df_in.copy()
+        df_in.columns = [str(c).replace("\ufeff", "").strip() for c in df_in.columns]
+        if not required_cols.issubset(set(df_in.columns)):
+            return pd.DataFrame()
+        df_in = df_in.dropna(subset=["date", "zone_en", "species_th", "price_thb_kg"]).copy()
+        if df_in.empty:
+            return df_in
+        if "data_source" not in df_in.columns:
+            df_in["data_source"] = default_source
+        else:
+            df_in["data_source"] = df_in["data_source"].apply(
+                lambda x: default_source if (pd.isna(x) or not str(x).strip() or str(x).strip().lower() == "nan") else str(x).strip()
+            )
+        return df_in
+
     if sheet_url:
         csv_url = normalize_google_sheet_url(sheet_url)
         try:
             req = urllib.request.Request(csv_url, headers={"User-Agent": "FisheryForecastV43/1.0"})
             with urllib.request.urlopen(req, timeout=12) as resp:
                 raw_csv = resp.read().decode("utf-8-sig")
-                df_sheet = pd.read_csv(io.StringIO(raw_csv))
+                df_sheet = _prep_incoming_df(pd.read_csv(io.StringIO(raw_csv), skipinitialspace=True), "Google Sheets Live Feed")
                 if not df_sheet.empty:
-                    df_sheet["data_source"] = df_sheet.get("data_source", "Google Sheets Live Feed")
                     incoming_frames.append(df_sheet)
-                    print(f"[INGEST] Loaded {len(df_sheet)} rows from GOOGLE_SHEETS_CSV_URL.")
+                    print(f"[INGEST] Loaded {len(df_sheet)} non-empty rows from GOOGLE_SHEETS_CSV_URL.")
         except Exception as e:
             print(f"[WARN] Could not fetch GOOGLE_SHEETS_CSV_URL: {e}")
 
-    if os.path.exists(MANUAL_UPDATES_CSV):
+    if os.path.exists(MANUAL_UPDATES_CSV) and os.path.getsize(MANUAL_UPDATES_CSV) > 0:
         try:
-            df_man = pd.read_csv(MANUAL_UPDATES_CSV, comment="#")
-            if "date" in df_man.columns and "price_thb_kg" in df_man.columns:
-                df_man = df_man.dropna(subset=["date", "zone_en", "species_th", "price_thb_kg"])
-                if not df_man.empty:
-                    df_man["data_source"] = df_man.get("data_source", "Monthly Manual Update CSV")
-                    incoming_frames.append(df_man)
-                    print(f"[INGEST] Loaded {len(df_man)} rows from {MANUAL_UPDATES_CSV}.")
+            df_man = _prep_incoming_df(pd.read_csv(MANUAL_UPDATES_CSV, comment="#", skipinitialspace=True), "Monthly Manual Update CSV")
+            if not df_man.empty:
+                incoming_frames.append(df_man)
+                print(f"[INGEST] Loaded {len(df_man)} rows from {MANUAL_UPDATES_CSV}.")
         except Exception as e:
             print(f"[WARN] Could not parse {MANUAL_UPDATES_CSV}: {e}")
 
@@ -414,7 +428,6 @@ def ingest_external_monthly_data(df_hist, live_diesel_price):
         return df_hist, 0
 
     df_new = pd.concat(incoming_frames, ignore_index=True)
-    required_cols = {"date", "zone_en", "species_th", "price_thb_kg"}
     if not required_cols.issubset(set(df_new.columns)):
         return df_hist, 0
 
@@ -468,7 +481,8 @@ def ingest_external_monthly_data(df_hist, live_diesel_price):
         diesel_parsed = _parse_num(row.get("diesel_price_thb", np.nan))
         diesel = float(diesel_parsed) if np.isfinite(diesel_parsed) and diesel_parsed > 0 else live_diesel_price
         is_closed = 1 if dt.month in ZONE_META[zone_en]["closed_months"] else 0
-        raw_src = str(row.get("data_source", "Live Monthly Update")).strip() or "Live Monthly Update"
+        _src_val = row.get("data_source", None)
+        raw_src = "Live Monthly Update" if (pd.isna(_src_val) or not str(_src_val).strip() or str(_src_val).strip().lower() == "nan") else str(_src_val).strip()
         if yield_estimated and "(Estimated Yield)" not in raw_src:
             raw_src = f"{raw_src} (Estimated Yield)"
         cleaned_rows.append({
@@ -1038,12 +1052,15 @@ def reconcile_history_log(df_hist, new_log_rows, backtest_seed_rows):
             combined.at[idx, "ape_pct"] = ape
 
     reconciled = combined[combined["actual_price_thb"].notna()].copy()
-    max_bt_date = reconciled[reconciled["run_date"].astype(str).str.startswith("Backtest-")]["run_date"].max()
-    if pd.notna(max_bt_date):
-        reconciled = reconciled[
-            (~reconciled["run_date"].astype(str).str.startswith("Backtest-"))
-            | (reconciled["run_date"] == max_bt_date)
-        ]
+    is_bt = reconciled["run_date"].astype(str).str.startswith("Backtest-")
+    if is_bt.any():
+        bt_latest_per_pair = (
+            reconciled[is_bt]
+            .groupby(["zone_en", "species_th"])["run_date"]
+            .transform("max")
+        )
+        keep_bt_idx = bt_latest_per_pair[reconciled.loc[is_bt, "run_date"] == bt_latest_per_pair].index
+        reconciled = reconciled[(~is_bt) | (reconciled.index.isin(keep_bt_idx))]
     reconciled = reconciled.drop_duplicates(
         subset=["run_date", "target_date", "zone_en", "species_th"], keep="last"
     )
@@ -1748,9 +1765,12 @@ def main():
     fallback_diesel = 32.94
     if os.path.exists(HIST_CSV):
         try:
-            _df = pd.read_csv(HIST_CSV, usecols=["diesel_price_thb"])
+            _df = pd.read_csv(HIST_CSV, usecols=["date", "diesel_price_thb"]).dropna(subset=["date", "diesel_price_thb"])
             if not _df.empty:
-                fallback_diesel = float(_df["diesel_price_thb"].iloc[-1])
+                _df["_dt"] = pd.to_datetime(_df["date"], errors="coerce")
+                _df = _df.dropna(subset=["_dt"]).sort_values("_dt")
+                if not _df.empty:
+                    fallback_diesel = float(_df["diesel_price_thb"].iloc[-1])
         except Exception:
             pass
 

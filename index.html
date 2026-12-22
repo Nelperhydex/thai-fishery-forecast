@@ -979,7 +979,17 @@
     let mapeChartInst = null;
     let lagChartInst = null;
     let multiSpeciesChartInst = null;
-    let watchlist = JSON.parse(localStorage.getItem("ocean_watchlist_v43") || "[]");
+    function safeStorageGet(k, fallback = null) {
+      try { const v = localStorage.getItem(k); return v === null ? fallback : v; } catch (_) { return fallback; }
+    }
+    function safeStorageSet(k, v) {
+      try { localStorage.setItem(k, v); } catch (_) {}
+    }
+    let watchlist = [];
+    try {
+      const parsedWl = JSON.parse(safeStorageGet("ocean_watchlist_v43", "[]"));
+      if (Array.isArray(parsedWl)) watchlist = parsedWl;
+    } catch (_) { watchlist = []; }
 
     let leafletMap = null;
     let currentBaseLayer = null;
@@ -1098,7 +1108,7 @@
     let currentZone = 'ALL';
     let currentSpecies = 'ปลาทู';
     let currentNewsFilter = 'ALL';
-    let xp = parseInt(localStorage.getItem('ocean_xp') || '20', 10);
+    let xp = parseInt(safeStorageGet('ocean_xp', '20'), 10); if (!Number.isFinite(xp)) xp = 20;
 
     function escHtml(str) {
       return String(str ?? '')
@@ -1114,7 +1124,7 @@
 
     function updateXpUi(add = 0) {
       xp += add;
-      localStorage.setItem('ocean_xp', String(xp));
+      safeStorageSet('ocean_xp', String(xp));
       document.getElementById('xpCounter').textContent = `${xp} XP`;
       let rank = '🧭 กะลาสีฝึกหัด';
       if (xp >= 100) rank = '👑 จ้าวสมุทรผู้หยั่งรู้';
@@ -2600,7 +2610,7 @@
 
     // Personal Watchlist (localStorage)
     function saveWatchlistStorage() {
-      localStorage.setItem('ocean_watchlist_v43', JSON.stringify(watchlist));
+      safeStorageSet('ocean_watchlist_v43', JSON.stringify(watchlist));
     }
 
     function updateFavButtonState() {
