@@ -58,7 +58,7 @@ jobs:
             echo "MODE=daily-pulse" >> $GITHUB_OUTPUT
           fi
 
-      - name: Run Unified Fishery Pipeline v4.2
+      - name: Run Unified Fishery Pipeline v4.3
         env:
           GOOGLE_SHEETS_CSV_URL: ${{ secrets.GOOGLE_SHEETS_CSV_URL }}
           NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
@@ -82,7 +82,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Auto-update v4.2 (${{ steps.set_mode.outputs.MODE }}): $(date +'%Y-%m-%d %H:%M UTC')"
+            git commit -m "Auto-update v4.3 (${{ steps.set_mode.outputs.MODE }}): $(date +'%Y-%m-%d %H:%M UTC')"
             git fetch origin main
             git rebase -X theirs origin/main
             git push origin HEAD:main
