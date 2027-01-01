@@ -2,8 +2,8 @@
   "meta": {
     "app_name": "FISHERY FORECAST & OCEAN PULSE THAI v4.3",
     "date": "2027-01-01",
-    "updated_at": "01 Jan 2027 • 07:25 น.",
-    "run_mode": "daily-pulse",
+    "updated_at": "01 Jan 2027 • 08:57 น.",
+    "run_mode": "full",
     "pipeline_version": "4.3-production",
     "live_diesel_thb": 38.64,
     "diesel_source": "Live Oil API (PTT)",
@@ -20,10 +20,10 @@
     "code": "calm_vibrant",
     "label": "ทะเลเรียบคลื่นสงบ • ออกเรือคึกคัก",
     "emoji": "⛵",
-    "summary": "คลื่นเฉลี่ย 0.28 เมตร (สูงสุด 0.76 เมตร) ทัศนวิสัยดีเยี่ยม เหมาะทั้งการออกเรือประมงชายฝั่งและการขนส่งสัตว์น้ำ",
+    "summary": "คลื่นเฉลี่ย 0.28 เมตร (สูงสุด 0.74 เมตร) ทัศนวิสัยดีเยี่ยม เหมาะทั้งการออกเรือประมงชายฝั่งและการขนส่งสัตว์น้ำ",
     "accent": "#06b6d4",
     "avg_wave_m": 0.28,
-    "max_wave_m": 0.76
+    "max_wave_m": 0.74
   },
   "marine_weather": [
     {
@@ -33,7 +33,7 @@
       "wave_period_s": 4.8,
       "sst_c": 28.3,
       "sst_is_live": true,
-      "wind_kmh": 8.0,
+      "wind_kmh": 6.8,
       "wave_is_live": true,
       "wind_is_live": true,
       "is_live": true,
@@ -174,9 +174,9 @@
       "zone_en": "EASTERN_GULF",
       "wave_height_m": 0.04,
       "wave_period_s": 4.0,
-      "sst_c": 27.6,
+      "sst_c": 27.8,
       "sst_is_live": true,
-      "wind_kmh": 3.9,
+      "wind_kmh": 1.9,
       "wave_is_live": true,
       "wind_is_live": true,
       "is_live": true,
@@ -315,11 +315,11 @@
     {
       "province": "สุราษฎร์ธานี",
       "zone_en": "CENTRAL_LOWER_GULF",
-      "wave_height_m": 0.2,
-      "wave_period_s": 2.6,
-      "sst_c": 29.1,
+      "wave_height_m": 0.18,
+      "wave_period_s": 2.5,
+      "sst_c": 29.2,
       "sst_is_live": true,
-      "wind_kmh": 4.9,
+      "wind_kmh": 4.7,
       "wave_is_live": true,
       "wind_is_live": true,
       "is_live": true,
@@ -458,11 +458,11 @@
     {
       "province": "สงขลา",
       "zone_en": "CENTRAL_LOWER_GULF",
-      "wave_height_m": 0.76,
+      "wave_height_m": 0.74,
       "wave_period_s": 4.2,
       "sst_c": 29.0,
       "sst_is_live": true,
-      "wind_kmh": 16.7,
+      "wind_kmh": 19.1,
       "wave_is_live": true,
       "wind_is_live": true,
       "is_live": true,
@@ -601,11 +601,11 @@
     {
       "province": "ภูเก็ต",
       "zone_en": "ANDAMAN",
-      "wave_height_m": 0.32,
-      "wave_period_s": 4.5,
-      "sst_c": 30.1,
+      "wave_height_m": 0.36,
+      "wave_period_s": 4.2,
+      "sst_c": 30.2,
       "sst_is_live": true,
-      "wind_kmh": 13.9,
+      "wind_kmh": 17.1,
       "wave_is_live": true,
       "wind_is_live": true,
       "is_live": true,
@@ -880,7 +880,7 @@
       "day_short": "ศ. 01/01",
       "lunar_age_days": 22.6,
       "lunar_day": 23,
-      "illumination_pct": 45.5,
+      "illumination_pct": 44.8,
       "emoji": "🌗",
       "phase_th": "แรม 8 ค่ำ",
       "squid_score": "ปานกลาง",
@@ -893,7 +893,7 @@
         "day_short": "ศ. 01/01",
         "lunar_age_days": 22.6,
         "lunar_day": 23,
-        "illumination_pct": 45.5,
+        "illumination_pct": 44.8,
         "emoji": "🌗",
         "phase_th": "แรม 8 ค่ำ",
         "squid_score": "ปานกลาง",
@@ -905,7 +905,7 @@
         "day_short": "ส. 02/01",
         "lunar_age_days": 23.6,
         "lunar_day": 24,
-        "illumination_pct": 35.1,
+        "illumination_pct": 34.4,
         "emoji": "🌘",
         "phase_th": "แรม 9 ค่ำ",
         "squid_score": "ปานกลาง",
@@ -917,19 +917,19 @@
         "day_short": "อา. 03/01",
         "lunar_age_days": 24.6,
         "lunar_day": 25,
-        "illumination_pct": 25.3,
+        "illumination_pct": 24.8,
         "emoji": "🌘",
         "phase_th": "แรม 10 ค่ำ",
-        "squid_score": "ปานกลาง",
-        "squid_level": "medium",
-        "squid_advice": "แสงจันทร์ปานกลาง ออกเรือไดหมึกได้ตามปกติ แนะนำเน้นช่วงก่อนจันทร์ขึ้นหรือหลังจันทร์ตก"
+        "squid_score": "ดีเยี่ยม (เดือนมืด)",
+        "squid_level": "high",
+        "squid_advice": "น้ำมืดสนิท แสงไฟล่อหมึกทำงานเต็มประสิทธิภาพ เหมาะออกเรือไดหมึกมากที่สุด"
       },
       {
         "date": "2027-01-04",
         "day_short": "จ. 04/01",
         "lunar_age_days": 25.6,
         "lunar_day": 26,
-        "illumination_pct": 16.7,
+        "illumination_pct": 16.2,
         "emoji": "🌘",
         "phase_th": "แรม 11 ค่ำ",
         "squid_score": "ดีเยี่ยม (เดือนมืด)",
@@ -941,7 +941,7 @@
         "day_short": "อ. 05/01",
         "lunar_age_days": 26.6,
         "lunar_day": 27,
-        "illumination_pct": 9.6,
+        "illumination_pct": 9.2,
         "emoji": "🌘",
         "phase_th": "แรม 12 ค่ำ",
         "squid_score": "ดีเยี่ยม (เดือนมืด)",
@@ -953,7 +953,7 @@
         "day_short": "พ. 06/01",
         "lunar_age_days": 27.6,
         "lunar_day": 28,
-        "illumination_pct": 4.3,
+        "illumination_pct": 4.0,
         "emoji": "🌘",
         "phase_th": "แรม 13 ค่ำ",
         "squid_score": "ดีเยี่ยม (เดือนมืด)",
@@ -965,7 +965,7 @@
         "day_short": "พฤ. 07/01",
         "lunar_age_days": 28.6,
         "lunar_day": 29,
-        "illumination_pct": 1.0,
+        "illumination_pct": 0.9,
         "emoji": "🌑",
         "phase_th": "เดือนมืด (แรม 15 ค่ำ)",
         "squid_score": "ดีเยี่ยม (เดือนมืด)",
@@ -1332,7 +1332,7 @@
   ],
   "fish_dock_cafe": {
     "topic": "4 ธ.ค.กรมประมง ตรวจแคดเมียม-ปรอท-ตะกั่ว ในสัตว์น้ำ ในพื้นที่ 4 จังหวัด",
-    "audio_script": "สวัสดีครับ ขอต้อนรับเข้าสู่ ระบบพยากรณ์ราคาสัตว์น้ำและชีพจรทะเลไทย เวอร์ชัน 4.3 ประจำวันที่ 2027-01-01 สถานะทะเลวันนี้ ทะเลเรียบคลื่นสงบ • ออกเรือคึกคัก คลื่นเฉลี่ย 0.28 เมตร (สูงสุด 0.76 เมตร) ทัศนวิสัยดีเยี่ยม เหมาะทั้งการออกเรือประมงชายฝั่งและการขนส่งสัตว์น้ำ ราคาน้ำมันดีเซลอ้างอิง 38.64 บาทต่อลิตร สรุปผลพยากรณ์เด่น กุ้งแชบ๊วย ราคาล่าสุด 325.00 บ./กก. พยากรณ์เดือนหน้า 284.95 บ./กก. (-12.3%) ด้วยโมเดล SARIMAX (Exog) ข่าวเด่นวันนี้ 4 ธ.ค.กรมประมง ตรวจแคดเมียม-ปรอท-ตะกั่ว ในสัตว์น้ำ ในพื้นที่ 4 จังหวัด และสัตว์น้ำเด่นประจำวันได้แก่ ปลาทูแม่กลอง (Indo-Pacific Mackerel) ขอให้ทุกท่านปลอดภัยครับ",
+    "audio_script": "สวัสดีครับ ขอต้อนรับเข้าสู่ ระบบพยากรณ์ราคาสัตว์น้ำและชีพจรทะเลไทย เวอร์ชัน 4.3 ประจำวันที่ 2027-01-01 สถานะทะเลวันนี้ ทะเลเรียบคลื่นสงบ • ออกเรือคึกคัก คลื่นเฉลี่ย 0.28 เมตร (สูงสุด 0.74 เมตร) ทัศนวิสัยดีเยี่ยม เหมาะทั้งการออกเรือประมงชายฝั่งและการขนส่งสัตว์น้ำ ราคาน้ำมันดีเซลอ้างอิง 38.64 บาทต่อลิตร สรุปผลพยากรณ์เด่น กุ้งแชบ๊วย ราคาล่าสุด 325.00 บ./กก. พยากรณ์เดือนหน้า 284.95 บ./กก. (-12.3%) ด้วยโมเดล SARIMAX (Exog) ข่าวเด่นวันนี้ 4 ธ.ค.กรมประมง ตรวจแคดเมียม-ปรอท-ตะกั่ว ในสัตว์น้ำ ในพื้นที่ 4 จังหวัด และสัตว์น้ำเด่นประจำวันได้แก่ ปลาทูแม่กลอง (Indo-Pacific Mackerel) ขอให้ทุกท่านปลอดภัยครับ",
     "messages": [
       {
         "speaker": "ไต๋เข้ม",
@@ -1380,7 +1380,7 @@
       "x": 212,
       "y": 258,
       "wave_height_m": 0.1,
-      "wind_kmh": 8.0,
+      "wind_kmh": 6.8,
       "is_closed_now": false,
       "alert_level": "warning",
       "news_count": 1,
@@ -1396,7 +1396,7 @@
       "x": 198,
       "y": 270,
       "wave_height_m": 0.1,
-      "wind_kmh": 8.0,
+      "wind_kmh": 6.8,
       "is_closed_now": false,
       "alert_level": "warning",
       "news_count": 2,
@@ -1412,11 +1412,11 @@
       "x": 192,
       "y": 302,
       "wave_height_m": 0.1,
-      "wind_kmh": 8.0,
+      "wind_kmh": 6.8,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือบ้านแหลม-ชะอำ คลื่นสูง 0.1 ม. ลม 8.0 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือบ้านแหลม-ชะอำ คลื่นสูง 0.1 ม. ลม 6.8 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ประจวบคีรีขันธ์",
@@ -1427,12 +1427,12 @@
       "lon": 99.79,
       "x": 182,
       "y": 368,
-      "wave_height_m": 0.76,
-      "wind_kmh": 16.7,
+      "wave_height_m": 0.74,
+      "wind_kmh": 19.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือคลองวาฬ-ปราณบุรี คลื่นสูง 0.76 ม. ลม 16.7 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือคลองวาฬ-ปราณบุรี คลื่นสูง 0.74 ม. ลม 19.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ชลบุรี",
@@ -1444,11 +1444,11 @@
       "x": 248,
       "y": 278,
       "wave_height_m": 0.04,
-      "wind_kmh": 3.9,
+      "wind_kmh": 1.9,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "สะพานปลาอ่างศิลา-แสมสาร คลื่นสูง 0.04 ม. ลม 3.9 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "สะพานปลาอ่างศิลา-แสมสาร คลื่นสูง 0.04 ม. ลม 1.9 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ระยอง",
@@ -1460,11 +1460,11 @@
       "x": 272,
       "y": 302,
       "wave_height_m": 0.04,
-      "wind_kmh": 3.9,
+      "wind_kmh": 1.9,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือบ้านเพ-ปากน้ำประแส คลื่นสูง 0.04 ม. ลม 3.9 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือบ้านเพ-ปากน้ำประแส คลื่นสูง 0.04 ม. ลม 1.9 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "จันทบุรี",
@@ -1476,11 +1476,11 @@
       "x": 305,
       "y": 312,
       "wave_height_m": 0.04,
-      "wind_kmh": 3.9,
+      "wind_kmh": 1.9,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือปากน้ำแหลมสิงห์ คลื่นสูง 0.04 ม. ลม 3.9 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือปากน้ำแหลมสิงห์ คลื่นสูง 0.04 ม. ลม 1.9 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ตราด",
@@ -1492,11 +1492,11 @@
       "x": 334,
       "y": 334,
       "wave_height_m": 0.04,
-      "wind_kmh": 3.9,
+      "wind_kmh": 1.9,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือคลองใหญ่ คลื่นสูง 0.04 ม. ลม 3.9 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือคลองใหญ่ คลื่นสูง 0.04 ม. ลม 1.9 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ชุมพร",
@@ -1507,12 +1507,12 @@
       "lon": 99.18,
       "x": 172,
       "y": 442,
-      "wave_height_m": 0.76,
-      "wind_kmh": 16.7,
+      "wave_height_m": 0.74,
+      "wind_kmh": 19.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือปากน้ำชุมพร คลื่นสูง 0.76 ม. ลม 16.7 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือปากน้ำชุมพร คลื่นสูง 0.74 ม. ลม 19.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "สุราษฎร์ธานี",
@@ -1523,12 +1523,12 @@
       "lon": 99.33,
       "x": 185,
       "y": 505,
-      "wave_height_m": 0.2,
-      "wind_kmh": 4.9,
+      "wave_height_m": 0.18,
+      "wind_kmh": 4.7,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือดอนสัก-อ่าวบ้านดอน คลื่นสูง 0.2 ม. ลม 4.9 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือดอนสัก-อ่าวบ้านดอน คลื่นสูง 0.18 ม. ลม 4.7 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "นครศรีธรรมราช",
@@ -1539,12 +1539,12 @@
       "lon": 99.96,
       "x": 214,
       "y": 545,
-      "wave_height_m": 0.76,
-      "wind_kmh": 16.7,
+      "wave_height_m": 0.74,
+      "wind_kmh": 19.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือปากพนัง-ขนอม คลื่นสูง 0.76 ม. ลม 16.7 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือปากพนัง-ขนอม คลื่นสูง 0.74 ม. ลม 19.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "สงขลา",
@@ -1555,12 +1555,12 @@
       "lon": 100.59,
       "x": 242,
       "y": 612,
-      "wave_height_m": 0.76,
-      "wind_kmh": 16.7,
+      "wave_height_m": 0.74,
+      "wind_kmh": 19.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเทียบเรือประมงสงขลา คลื่นสูง 0.76 ม. ลม 16.7 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเทียบเรือประมงสงขลา คลื่นสูง 0.74 ม. ลม 19.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ปัตตานี",
@@ -1571,12 +1571,12 @@
       "lon": 101.25,
       "x": 275,
       "y": 635,
-      "wave_height_m": 0.76,
-      "wind_kmh": 16.7,
+      "wave_height_m": 0.74,
+      "wind_kmh": 19.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "สะพานปลาปัตตานี คลื่นสูง 0.76 ม. ลม 16.7 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "สะพานปลาปัตตานี คลื่นสูง 0.74 ม. ลม 19.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ระนอง",
@@ -1587,12 +1587,12 @@
       "lon": 98.63,
       "x": 146,
       "y": 465,
-      "wave_height_m": 0.32,
-      "wind_kmh": 13.9,
+      "wave_height_m": 0.36,
+      "wind_kmh": 17.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเทียบเรือประมงระนอง คลื่นสูง 0.32 ม. ลม 13.9 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเทียบเรือประมงระนอง คลื่นสูง 0.36 ม. ลม 17.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "พังงา",
@@ -1603,12 +1603,12 @@
       "lon": 98.52,
       "x": 135,
       "y": 525,
-      "wave_height_m": 0.32,
-      "wind_kmh": 13.9,
+      "wave_height_m": 0.36,
+      "wind_kmh": 17.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือคุระบุรี-ทับละมุ คลื่นสูง 0.32 ม. ลม 13.9 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือคุระบุรี-ทับละมุ คลื่นสูง 0.36 ม. ลม 17.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ภูเก็ต",
@@ -1619,12 +1619,12 @@
       "lon": 98.39,
       "x": 132,
       "y": 558,
-      "wave_height_m": 0.32,
-      "wind_kmh": 13.9,
+      "wave_height_m": 0.36,
+      "wind_kmh": 17.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเทียบเรือประมงภูเก็ต คลื่นสูง 0.32 ม. ลม 13.9 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเทียบเรือประมงภูเก็ต คลื่นสูง 0.36 ม. ลม 17.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "กระบี่",
@@ -1635,12 +1635,12 @@
       "lon": 98.9,
       "x": 156,
       "y": 556,
-      "wave_height_m": 0.32,
-      "wind_kmh": 13.9,
+      "wave_height_m": 0.36,
+      "wind_kmh": 17.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือคลองจิหลาด-ลันตา คลื่นสูง 0.32 ม. ลม 13.9 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือคลองจิหลาด-ลันตา คลื่นสูง 0.36 ม. ลม 17.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "ตรัง",
@@ -1651,12 +1651,12 @@
       "lon": 99.61,
       "x": 175,
       "y": 592,
-      "wave_height_m": 0.32,
-      "wind_kmh": 13.9,
+      "wave_height_m": 0.36,
+      "wind_kmh": 17.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือกันตัง คลื่นสูง 0.32 ม. ลม 13.9 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือกันตัง คลื่นสูง 0.36 ม. ลม 17.1 กม./ชม. เรือประมงทำการปกติ"
     },
     {
       "province": "สตูล",
@@ -1667,12 +1667,12 @@
       "lon": 100.06,
       "x": 198,
       "y": 630,
-      "wave_height_m": 0.32,
-      "wind_kmh": 13.9,
+      "wave_height_m": 0.36,
+      "wind_kmh": 17.1,
       "is_closed_now": false,
       "alert_level": "normal",
       "news_count": 0,
-      "headline": "ท่าเรือตำมะลัง-ปากบารา คลื่นสูง 0.32 ม. ลม 13.9 กม./ชม. เรือประมงทำการปกติ"
+      "headline": "ท่าเรือตำมะลัง-ปากบารา คลื่นสูง 0.36 ม. ลม 17.1 กม./ชม. เรือประมงทำการปกติ"
     }
   ],
   "news_feed": [
